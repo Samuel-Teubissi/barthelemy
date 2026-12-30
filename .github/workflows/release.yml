@@ -1,0 +1,29 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+  release:
+    needs: test
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier la version
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "package.json ($version) et le tag ($env:GITHUB_REF_NAME) diffèrent." }
+      - name: Fabriquer l'archive
+        shell: pwsh
+        run: |
+          Compress-Archive -Path barthelemy.cmd, package.json, README.md, src, hook, web -DestinationPath barthelemy.zip
+          "$((Get-FileHash barthelemy.zip -Algorithm SHA256).Hash)  barthelemy.zip" | Set-Content barthelemy.zip.sha256
+      - name: Publier
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME barthelemy.zip barthelemy.zip.sha256 install.ps1 --title $env:GITHUB_REF_NAME --generate-notes
