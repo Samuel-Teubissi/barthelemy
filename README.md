@@ -33,7 +33,7 @@ Les données restent sur la machine, sauf lors d'un appel à `claude -p` (voir `
 
 ## Développement
 
-`npm start` lance le serveur sur http://127.0.0.1:8777, `npm test` les tests.
+`npm start` lance le serveur sur http://127.0.0.1:8777, `npm test` les tests. `npm run demo` ouvre un tableau de bord de test sur http://127.0.0.1:8778, avec des données fictives et une année 2025 vide.
 
 Publier une version : mettre à jour `version` dans `package.json`, puis pousser le tag `vX.Y.Z` correspondant.
 

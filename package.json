@@ -1,12 +1,13 @@
 {
   "name": "barthelemy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Tableau de bord local des projets menés avec un agent IA",
   "type": "module",
   "engines": { "node": ">=24" },
   "scripts": {
     "start": "node src/server.js",
+    "demo": "node test/demo.js",
     "test": "node --test \"test/*.test.js\""
   }
 }

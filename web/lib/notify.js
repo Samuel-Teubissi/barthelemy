@@ -16,6 +16,8 @@ export function notify(variant, title, text) {
 /** Ouvre une fenêtre au-dessus de l'écran, rendu inerte jusqu'à la fermeture. Renvoie l'élément. */
 export function openOverlay(template) {
   const host = document.querySelector('#overlays');
+  // La page derrière ne défile plus ; la place de sa barre de défilement est gardée pour éviter un décalage.
+  if (!host.childElementCount) document.documentElement.style.setProperty('--scrollbar', `${innerWidth - document.documentElement.clientWidth}px`);
   const below = host.lastElementChild ?? document.querySelector('#app');
   host.insertAdjacentHTML('beforeend', String(template));
   const overlay = host.lastElementChild;

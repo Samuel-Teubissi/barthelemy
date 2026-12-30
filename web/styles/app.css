@@ -11,6 +11,11 @@ body { margin: 0; }
 /* La balise d'un composant ne crée pas de boîte : seul son contenu compte dans la mise en page. */
 [props] { display: contents; }
 
+/* Fenêtre ou panneau ouvert : seul son contenu défile. */
+html:has(#overlays > *) { overflow: hidden; }
+html:has(#overlays > *) #app { padding-right: var(--scrollbar, 0); }
+.drawer__body, .scrim--center { overscroll-behavior: contain; }
+
 /* Morceau d'écran redessiné seul, sans effet sur la mise en page. */
 .part { display: contents; }
 .screen.wizard > b-app-header { display: none; }
@@ -46,6 +51,27 @@ button.band__hour:focus-visible { box-shadow: var(--focus-ring); }
 .prow--link .prow__toggle:focus-visible, .prow--link .prow__toggle.is-focus { box-shadow: none; outline: none; }
 .prow--link .prow__toggle:focus-visible::after, .prow--link .prow__toggle.is-focus::after { box-shadow: var(--focus-ring); }
 .prow--link .prow__actions { position: relative; }
+
+/* Récapitulatif de l'année, sous la grille. */
+.recap .tiles { gap: var(--space-3); }
+.recap .stat { padding: var(--space-4); background: var(--color-bg); border-color: var(--color-tile-border); }
+.recap .stat__value { font-size: var(--text-2xl); }
+.recap .stat[data-project] { border-color: var(--project-color); }
+.recap .stat[data-project] .stat__value { overflow: hidden; color: var(--project-text); text-overflow: ellipsis; white-space: nowrap; }
+.marks { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-10) * 2), 1fr)); gap: var(--space-3); margin: 0; }
+.marks dt { color: var(--color-text-muted); font-size: var(--text-xs); }
+.marks dd { margin: 0; font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+
+/* Projets classés par temps passé. */
+.ranking { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.ranking__item { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) 0; border-bottom: var(--border-width-1) solid var(--color-border); }
+.ranking__item:first-child { padding-top: 0; }
+.ranking__row { display: flex; align-items: center; gap: var(--space-3); }
+.ranking__name { flex: 1; min-width: 0; color: var(--project-text); font-family: var(--font-mono); overflow-wrap: anywhere; }
+.ranking__time { font-family: var(--font-mono); font-weight: var(--weight-medium); white-space: nowrap; }
+.ranking__bar { height: var(--space-1); background: var(--color-surface-hover); border-radius: var(--radius-sm); overflow: hidden; }
+.ranking__bar span { display: block; height: 100%; background: var(--project-color); }
+.ranking__meta { justify-content: space-between; color: var(--color-text-muted); font-size: var(--text-xs); }
 
 /* Pagination, absente de la maquette. */
 .prompts__group + .panel__foot { margin-top: var(--space-4); }

@@ -12,6 +12,7 @@ import { cell } from './components/cell.js';
 import { checkbox } from './components/checkbox.js';
 import { contextBlock } from './components/context-block.js';
 import { dayBand } from './components/day-band.js';
+import { timePanel } from './components/time-panel.js';
 import { dayPanel } from './components/day-panel.js';
 import { dayTooltip } from './components/day-tooltip.js';
 import { emptyState } from './components/empty-state.js';
@@ -105,7 +106,7 @@ ${grid(3, ...['success', 'warning', 'danger', 'info', 'loading'].map((variant) =
 ${grid(2, emptyState({ title: 'Aucun projet suivi pour l’instant', text: 'Installe les hooks et importe ton historique.', primary: { label: 'Commencer', href: '#' } }), emptyState({ variant: 'error', title: 'Serveur injoignable', text: 'Barthélemy ne répond pas.', primary: { label: 'Réessayer', icon: 'refresh' } }))}
 ${grid(3, skeleton({ kind: 'lines' }), skeleton({ kind: 'card' }), skeleton({ kind: 'row' }))}`)}
 ${section('Réglage d’un projet', html`<div>${projectSetting({ id: 1, name: NAMES[0], hue: HUES[0], path: '~/projets/atelier-api' })}${projectSetting({ id: 2, name: NAMES[1], hue: 100, path: '~/projets/carnet-web', tracked: false })}</div><p class="cat__note">Le bouton multicolore ouvre le sélecteur de couleur.</p>`)}
-${section('Fenêtres', html`${wrap(button({ variant: 'secondary', label: 'Ouvrir le détail d’un jour', action: 'demo-day' }), button({ variant: 'secondary', label: 'Ouvrir une confirmation', action: 'demo-modal' }), button({ variant: 'secondary', label: 'Afficher une notification', action: 'demo-toast' }))}
+${section('Fenêtres', html`${wrap(button({ variant: 'secondary', label: 'Ouvrir le détail d’un jour', action: 'demo-day' }), button({ variant: 'secondary', label: 'Ouvrir le temps par projet', action: 'demo-times' }), button({ variant: 'secondary', label: 'Ouvrir une confirmation', action: 'demo-modal' }), button({ variant: 'secondary', label: 'Afficher une notification', action: 'demo-toast' }))}
 ${grid(2, modal({ inline: true, title: 'Supprimer l’historique', text: 'Cette action est définitive.', primary: 'Supprimer', danger: true }), searchModal({ inline: true, projects: NAMES.map((name, i) => ({ id: i, name, hue: HUES[i] })) }), promptModal({ inline: true, ...project, when: '9 déc. 2026 à 09:42', duration: '6 min', text: TEXT }),
     exportModal({ inline: true, scope: NAMES[0], slug: NAMES[0], periods: [{ id: 'all', label: 'Tout l’historique', count: 412 }], preview: '# atelier-api' }),
     ...['running', 'done', 'error', 'nocli'].map((state) => generationModal({ inline: true, state, scope: `${NAMES[0]} · 4 commits depuis le dernier état`, step: 1, time: '12 s', lines: ['Bascule de thème terminée'], message: 'Le CLI n’a pas répondu.' })))}`)}
@@ -114,6 +115,7 @@ ${grid(2, modal({ inline: true, title: 'Supprimer l’historique', text: 'Cette 
 const app = document.querySelector('#app');
 app.innerHTML = String(page());
 const demos = {
+  'demo-times': () => openOverlay(timePanel({ title: 'Temps par projet en 2026', total: '412 prompts · 31 h 20', projects: NAMES.map((name, i) => ({ name, hue: HUES[i], href: '#', time: `${9 - i} h 00`, prompts: `${90 - i * 9} prompts`, share: 28 - i * 3 })) })),
   'demo-day': () => openOverlay(dayPanel(day)),
   'demo-modal': () => openOverlay(modal({ title: 'Supprimer l’historique', text: 'Cette action est définitive.', primary: 'Supprimer', danger: true })),
   'demo-toast': () => notify('success', 'Prompt copié', NAMES[0]),

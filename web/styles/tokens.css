@@ -162,6 +162,7 @@
   --color-border: var(--gray-800); /* Séparateurs */
   --color-card-border: var(--color-border); /* Contour des cartes et blocs */
   --color-card-border-hover: var(--color-border-strong);
+  --color-tile-border: var(--gray-600); /* Tuiles du récapitulatif */
   --color-border-strong: var(--gray-700); /* Contour de champ, case vide */
   --color-text: var(--gray-50); /* Texte principal */
   --color-text-muted: var(--gray-300); /* Texte secondaire, libellés */
@@ -217,6 +218,7 @@
   --color-border: var(--gray-200); /* Séparateurs */
   --color-card-border: var(--color-border); /* Contour des cartes et blocs */
   --color-card-border-hover: var(--color-border-strong);
+  --color-tile-border: var(--gray-300); /* Tuiles du récapitulatif */
   --color-border-strong: var(--gray-200); /* Contour de champ, case vide */
   --color-text: var(--gray-950); /* Texte principal */
   --color-text-muted: var(--gray-600); /* Texte secondaire, libellés */
