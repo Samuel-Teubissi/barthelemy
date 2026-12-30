@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Case à cocher</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<label class="{{ cls }}"><input type="checkbox" class="visually-hidden" defaultChecked="{{ checked }}" disabled="{{ disabled }}">
+<span class="check__box" aria-hidden="true"><sc-if value="{{ checked }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="check" size="sm" hint-size="14px,14px"></dc-import></sc-if></span>
+<span>{{ label }}</span></label>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label": {"editor": "text", "default": "Compter les slash commands"}, "checked": {"editor": "boolean", "default": false}, "state": {"editor": "enum", "options": ["default", "hover", "focus", "disabled"], "default": "default"}, "$preview": {"width": 260, "height": 32}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"label": "Compter les slash commands", "checked": false, "state": "default"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const s = prop('state') ?? 'default', c = prop('checked') ?? false;
+return { cls: 'check' + (c ? ' is-checked' : '') + (s === 'disabled' ? ' is-disabled' : (s !== 'default' ? ' is-' + s : '')), checked: c, disabled: s === 'disabled', label: prop('label') ?? '' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Premier lancement · sombre</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="ui screen wizard">
+<dc-import name="I18n" hint-size="0px,0px"></dc-import>
+<div class="wizard__main">
+<dc-import name="Logo" hint-size="150px,24px"></dc-import>
+<dc-import name="Stepper" current="{{ current }}" hint-size="640px,32px"></dc-import>
+<section class="panel wizard__panel">
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}"><h1 class="screen__title">Installer les hooks</h1><p class="wizard__text">Barthélemy ajoute trois hooks à Claude Code pour noter tes sessions. Tes réglages existants sont conservés et une copie est faite avant.</p><ul class="hooks"><li class="hook"><span class="mono hook__name">SessionStart</span><span class="hook__desc">Début de session</span><span class="panel__source">{{ hookState }}</span></li><li class="hook"><span class="mono hook__name">UserPromptSubmit</span><span class="hook__desc">Chaque prompt</span><span class="panel__source">{{ hookState }}</span></li><li class="hook"><span class="mono hook__name">SessionEnd</span><span class="hook__desc">Fin de session</span><span class="panel__source">{{ hookState }}</span></li></ul><div class="setting__row"><dc-import name="Button" variant="{{ hookVariant }}" icon="{{ hookIcon }}" label="{{ hookLabel }}" on-press="{{ install }}" hint-size="180px,32px"></dc-import></div></sc-if><sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}"><h1 class="screen__title">Importer ton historique</h1><p class="wizard__text">3 120 prompts trouvés dans les sessions existantes de Claude Code. L’import se fait sur ta machine, rien n’est envoyé.</p><dc-import name="ProgressCells" value="{{ progress }}" hint-size="560px,24px"></dc-import><span class="panel__source" role="status">{{ importText }}</span><div class="setting__row"><dc-import name="Button" variant="secondary" icon="download" label="{{ importLabel }}" on-press="{{ startImport }}" hint-size="180px,32px"></dc-import></div></sc-if><sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}"><h1 class="screen__title">Lier le brain</h1><p class="wizard__text">Indique le dossier de tes fiches projet en Markdown : elles alimentent le bloc « Contexte ».</p><dc-import name="TextField" label="Dossier du brain" value="{{ brain }}" help="7 fiches projet trouvées." hint-size="560px,80px"></dc-import></sc-if><sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}"><h1 class="screen__title">Connecter le CLI (facultatif)</h1><p class="wizard__text">Le CLI Claude sert à générer l’état d’avancement d’un projet. Tu peux le faire plus tard dans les Réglages.</p><dc-import name="TextField" label="Chemin du CLI Claude" icon="terminal" value="{{ cli }}" hint-size="560px,56px"></dc-import><div class="setting__row"><dc-import name="Button" variant="secondary" label="Tester la connexion" on-press="{{ test }}" hint-size="170px,32px"></dc-import><sc-if value="{{ tested }}" hint-placeholder-val="{{ false }}"><dc-import name="StatusBadge" kind="ok" label="CLI connecté" hint-size="130px,28px"></dc-import></sc-if></div></sc-if>
+<div class="wizard__foot">
+<div><sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="ghost" icon="chevron-left" label="Retour" on-press="{{ back }}" hint-size="100px,32px"></dc-import></sc-if></div>
+<div class="setting__row"><sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><dc-import name="Button" variant="ghost" label="Passer" on-press="{{ next }}" hint-size="80px,32px"></dc-import><dc-import name="Button" variant="primary" label="Continuer" on-press="{{ next }}" hint-size="120px,32px"></dc-import></sc-if><sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="primary" icon="check" label="Terminer" href="Tableau-de-bord.dc.html" hint-size="120px,32px"></dc-import></sc-if></div>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 800}}'>
+class Component extends DCLogic {
+state = { step: null, installed: false, progress: null, tested: false };
+componentWillUnmount() { clearInterval(this.timer); }
+renderVals() {
+const s = this.state, start = Number(this.props.startStep ?? 1);
+const step = s.step ?? start - 1;
+const progress = s.progress ?? (this.props.startStep === 2 ? 60 : 0);
+const running = !!this.timer && progress < 100;
+const run = () => { if (running) return; let v = progress >= 100 ? 0 : progress; this.setState({ progress: v });
+  clearInterval(this.timer); this.timer = setInterval(() => { v = Math.min(100, v + 5); if (v >= 100) { clearInterval(this.timer); this.timer = null; } this.setState({ progress: v }); }, 200); };
+return { current: step, s1: step === 0, s2: step === 1, s3: step === 2, s4: step === 3, canBack: step > 0, notLast: step < 3,
+  back: () => this.setState({ step: step - 1 }), next: () => this.setState({ step: step + 1 }),
+  install: () => this.setState({ installed: true }), hookState: s.installed ? '✓ installé' : 'à installer', hookLabel: s.installed ? 'Hooks installés' : 'Installer les hooks', hookVariant: 'secondary', hookIcon: s.installed ? 'check' : 'plus',
+  progress, startImport: run, importText: Math.round(31.2 * progress).toLocaleString('fr-FR') + ' / 3 120 prompts importés', importLabel: progress >= 100 ? 'Import terminé' : (running ? 'Import en cours…' : 'Lancer l’import'),
+  brain: 'C:\\Users\\dev\\brain', cli: 'C:\\Users\\dev\\.local\\bin\\claude.exe', tested: s.tested, test: () => this.setState({ tested: true }) };
+}
+}
+</script>
+</body>
+</html>

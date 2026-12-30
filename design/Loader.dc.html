@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Indicateur de chargement</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<span class="{{ cls }}" role="status" aria-label="Chargement"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size": {"editor": "enum", "options": ["md", "lg"], "default": "md"}, "$preview": {"width": 40, "height": 40}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"size": "md"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+return { cls: 'loader' + ((prop('size') ?? 'md') === 'lg' ? ' loader--lg' : '') };
+}
+}
+</script>
+</body>
+</html>

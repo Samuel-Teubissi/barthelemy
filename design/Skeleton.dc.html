@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Squelette de chargement</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="skeleton-stack" aria-busy="true" aria-label="Chargement">
+<sc-if value="{{ isLines }}" hint-placeholder-val="{{ true }}"><span class="skeleton skeleton--title skeleton--sm"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--lg"></span><span class="skeleton skeleton--line skeleton--md"></span></sc-if>
+<sc-if value="{{ isCard }}" hint-placeholder-val="{{ false }}"><div class="pcard"><div class="pcard__head"><span class="skeleton skeleton--dot"></span><span class="skeleton skeleton--title skeleton--md"></span></div><span class="skeleton skeleton--line skeleton--lg"></span><span class="skeleton skeleton--block"></span><span class="skeleton skeleton--line skeleton--xs"></span></div></sc-if>
+<sc-if value="{{ isGraph }}" hint-placeholder-val="{{ false }}"><span class="skeleton skeleton--line skeleton--xs"></span><span class="skeleton skeleton--graph"></span></sc-if>
+<sc-if value="{{ isRow }}" hint-placeholder-val="{{ false }}"><div class="skeleton-row"><span class="skeleton skeleton--line"></span><span class="skeleton-stack"><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line skeleton--lg"></span></span></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind": {"editor": "enum", "options": ["lines", "card", "graph", "row"], "default": "lines"}, "$preview": {"width": 360, "height": 160}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"kind": "lines"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const k = prop('kind') ?? 'lines';
+return { isLines: k === 'lines', isCard: k === 'card', isGraph: k === 'graph', isRow: k === 'row' };
+}
+}
+</script>
+</body>
+</html>

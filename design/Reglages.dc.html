@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Réglages · sombre</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="ui screen">
+<dc-import name="AppHeader" current="{{ one }}" hint-size="1280px,56px"></dc-import>
+<main class="screen__main">
+<h1 class="screen__title">Réglages</h1>
+<section class="panel" aria-labelledby="r-projets"><div class="panel__head"><h2 class="panel__title" id="r-projets">Projets</h2><span class="panel__source">un projet exclu n’apparaît plus, ses prompts restent enregistrés</span></div>
+<div>
+<dc-import name="ProjectSetting" project="atelier-api" hue="{{ h6 }}" path="D:\dev\atelier-api" tracked="{{ yes }}" on-notify="{{ notify }}" hint-size="1100px,64px"></dc-import>
+<dc-import name="ProjectSetting" project="barthelemy" hue="{{ h8 }}" path="D:\dev\barthelemy" tracked="{{ yes }}" on-notify="{{ notify }}" hint-size="1100px,64px"></dc-import>
+<dc-import name="ProjectSetting" project="carnet-mobile" hue="{{ h3 }}" path="D:\dev\carnet-mobile" tracked="{{ yes }}" on-notify="{{ notify }}" hint-size="1100px,64px"></dc-import>
+<dc-import name="ProjectSetting" project="bot-support" hue="{{ h10 }}" path="D:\dev\bot-support" tracked="{{ yes }}" on-notify="{{ notify }}" hint-size="1100px,64px"></dc-import>
+<dc-import name="ProjectSetting" project="site-vitrine" hue="{{ h9 }}" path="D:\clients\site-vitrine" tracked="{{ yes }}" on-notify="{{ notify }}" hint-size="1100px,64px"></dc-import>
+<dc-import name="ProjectSetting" project="pipeline-video" hue="{{ h1 }}" path="D:\dev\pipeline-video" tracked="{{ yes }}" on-notify="{{ notify }}" hint-size="1100px,64px"></dc-import>
+<dc-import name="ProjectSetting" project="scraper-prix" hue="{{ h4 }}" path="D:\dev\scraper-prix" tracked="{{ yes }}" on-notify="{{ notify }}" hint-size="1100px,64px"></dc-import>
+<dc-import name="ProjectSetting" project="essais-temporaires" hue="{{ h2 }}" path="D:\tmp\essais" tracked="{{ no }}" on-notify="{{ notify }}" hint-size="1100px,64px"></dc-import>
+</div></section>
+<div class="duo">
+<section class="panel" aria-labelledby="r-general"><h2 class="panel__title" id="r-general">Langue, comptage et démarrage</h2>
+<div class="setting"><span class="field-label">Langue de l’interface</span><dc-import name="Segmented" options="Français,English" selected="{{ lang }}" on-select="{{ setLang }}" aria="Langue de l’interface" hint-size="200px,32px"></dc-import><span class="field-help">Tes prompts et tes fiches restent dans leur langue d’origine.</span></div>
+<div class="setting"><dc-import name="Switch" label="Compter les slash commands" on="{{ no }}" on-toggle="{{ saved }}" hint-size="360px,24px"></dc-import><span class="field-help">Si désactivé, /brain-update et les autres commandes ne comptent pas comme des prompts.</span></div><div class="setting"><dc-import name="Switch" label="Masquer les secrets dans les exports" on="{{ yes }}" on-toggle="{{ saved }}" hint-size="360px,24px"></dc-import><span class="field-help">Clés, jetons et mots de passe repérés sont remplacés par des points.</span></div><div class="setting"><dc-import name="Switch" label="Démarrer avec Windows" on="{{ yes }}" on-toggle="{{ saved }}" hint-size="360px,24px"></dc-import><span class="field-help">Barthélemy se lance en arrière-plan, avec une icône dans la zone de notification.</span></div>
+</section>
+<section class="panel" aria-labelledby="r-chemins"><h2 class="panel__title" id="r-chemins">Brain et CLI</h2>
+<dc-import name="TextField" label="Dossier du brain" value="{{ brain }}" help="Les fiches projet sont lues dans le sous-dossier projets." hint-size="520px,80px"></dc-import>
+<dc-import name="TextField" label="Chemin du CLI Claude (facultatif)" icon="terminal" value="{{ cli }}" help="Nécessaire pour « Générer le nouvel état »." hint-size="520px,80px"></dc-import>
+<div class="setting__row"><dc-import name="Button" variant="secondary" size="sm" label="Tester la connexion" on-press="{{ test }}" hint-size="150px,28px"></dc-import><sc-if value="{{ tested }}" hint-placeholder-val="{{ false }}"><dc-import name="StatusBadge" kind="ok" label="CLI connecté" hint-size="130px,28px"></dc-import></sc-if></div>
+</section>
+</div>
+<section class="panel" aria-labelledby="r-hooks"><div class="panel__head"><h2 class="panel__title" id="r-hooks">Hooks de Claude Code</h2><dc-import name="Button" variant="secondary" size="sm" icon="refresh" label="{{ repairLabel }}" on-press="{{ repair }}" hint-size="190px,28px"></dc-import></div>
+<sc-if value="{{ broken }}" hint-placeholder-val="{{ true }}"><ul class="hooks"><li class="hook"><span class="mono hook__name">SessionStart</span><span class="hook__desc">Ouvre la session du projet</span><dc-import name="StatusBadge" kind="ok" label="Installé" hint-size="110px,28px"></dc-import></li><li class="hook"><span class="mono hook__name">UserPromptSubmit</span><span class="hook__desc">Enregistre chaque prompt</span><dc-import name="StatusBadge" kind="ok" label="Installé" hint-size="110px,28px"></dc-import></li><li class="hook"><span class="mono hook__name">SessionEnd</span><span class="hook__desc">Calcule la durée de la session</span><dc-import name="StatusBadge" kind="error" label="Manquant" hint-size="110px,28px"></dc-import></li></ul></sc-if>
+<sc-if value="{{ fixed }}" hint-placeholder-val="{{ false }}"><ul class="hooks"><li class="hook"><span class="mono hook__name">SessionStart</span><span class="hook__desc">Ouvre la session du projet</span><dc-import name="StatusBadge" kind="ok" label="Installé" hint-size="110px,28px"></dc-import></li><li class="hook"><span class="mono hook__name">UserPromptSubmit</span><span class="hook__desc">Enregistre chaque prompt</span><dc-import name="StatusBadge" kind="ok" label="Installé" hint-size="110px,28px"></dc-import></li><li class="hook"><span class="mono hook__name">SessionEnd</span><span class="hook__desc">Calcule la durée de la session</span><dc-import name="StatusBadge" kind="ok" label="Installé" hint-size="110px,28px"></dc-import></li></ul></sc-if>
+<div class="panel__foot"><span>Premier lancement à refaire ?</span><dc-import name="Button" variant="ghost" size="sm" label="Relancer l’assistant" href="Premier-lancement.dc.html" hint-size="160px,28px"></dc-import></div>
+</section>
+</main>
+<div class="toast-host" aria-live="polite"><sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}"><dc-import name="Toast" variant="{{ toastVariant }}" title="{{ toastTitle }}" text="{{ toastText }}" on-close="{{ toastClose }}" hint-size="352px,64px"></dc-import></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 1560}}'>
+const storedLang = () => { try { return localStorage.getItem('barthelemy.lang'); } catch (e) { return null; } };
+/* I18n (monté dans l’en-tête) traduit l’écran ; sans lui, le choix est seulement mémorisé. */
+const setLang = (v) => { if (window.__barthI18n) window.__barthI18n.set(v); else { try { localStorage.setItem('barthelemy.lang', v); } catch (e) {} } };
+class Component extends DCLogic {
+state = { tested: false, fixed: false };
+notify = (variant, title, text) => { clearTimeout(this.tt); this.setState({ toast: { variant, title, text } }); this.tt = setTimeout(() => this.setState({ toast: null }), 4000); };
+componentWillUnmount() { clearTimeout(this.tt); }
+toastVals() { const t = this.state.toast; return { toastOn: !!t, toastVariant: t ? t.variant : 'success', toastTitle: t ? t.title : '', toastText: t ? t.text : '', toastClose: () => this.setState({ toast: null }), notify: this.notify }; }
+renderVals() {
+return { ...this.toastVals(), saved: () => this.notify('success', 'Réglage enregistré', ''), one: 1, yes: true, no: false, h1: 1, h2: 2, h3: 3, h4: 4, h6: 6, h8: 8, h9: 9, h10: 10,
+  brain: 'C:\\Users\\dev\\brain', cli: 'C:\\Users\\dev\\.local\\bin\\claude.exe',
+  lang: this.state.lang ?? (storedLang() === 'en' ? 1 : 0), setLang: (i) => { this.setState({ lang: i }); setLang(i === 1 ? 'en' : 'fr'); this.notify('success', i === 1 ? 'Language saved' : 'Langue enregistrée', i === 1 ? 'English' : 'Français'); },
+  tested: this.state.tested, test: () => { this.setState({ tested: true }); this.notify('success', 'CLI connecté', 'claude.exe répond.'); },
+  broken: !this.state.fixed, fixed: this.state.fixed, repair: () => { this.setState({ fixed: true }); this.notify('success', 'Hooks réinstallés', '3 sur 3 en place.'); }, repairLabel: this.state.fixed ? 'Hooks à jour' : 'Réinstaller les hooks' };
+}
+}
+</script>
+</body>
+</html>

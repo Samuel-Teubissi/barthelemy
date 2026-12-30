@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bloc Contexte du projet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section class="{{ cls }}" aria-busy="{{ loading }}">
+<div class="panel__head"><h3 class="panel__title"><dc-import name="Icon" icon="book" hint-size="16px,16px"></dc-import>Contexte</h3><span class="panel__source">{{ source }}</span></div>
+<sc-if value="{{ isReady }}" hint-placeholder-val="{{ true }}"><p class="panel__body">{{ body }}</p>
+<ul class="panel__list"><sc-for list="{{ points }}" as="t" hint-placeholder-count="3"><li>{{ t }}</li></sc-for></ul>
+<div class="panel__foot"><span>Fiche mise à jour le {{ updated }}</span><dc-import name="Button" variant="ghost" size="sm" icon="external" label="Ouvrir la fiche" hint-size="130px,28px"></dc-import></div></sc-if>
+<sc-if value="{{ isMissing }}" hint-placeholder-val="{{ false }}"><div class="panel__notice"><dc-import name="Icon" icon="info" hint-size="16px,16px"></dc-import><span>Ce projet n’a pas encore de fiche dans le brain. Lance <span class="code">/brain-update</span> dans Claude Code depuis le dossier du projet.</span></div>
+<div class="panel__foot"><span>Aucune fiche liée</span><dc-import name="Button" variant="secondary" size="sm" icon="copy" label="Copier la commande" on-press="{{ copy }}" hint-size="160px,28px"></dc-import></div></sc-if>
+<sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}"><div class="panel__notice"><dc-import name="Icon" icon="alert" hint-size="16px,16px"></dc-import><span>Brain introuvable : le dossier configuré n’existe plus. Vérifie son chemin dans les réglages.</span></div>
+<div class="panel__foot"><span class="mono">C:\Users\dev\brain</span><dc-import name="Button" variant="secondary" size="sm" icon="settings" label="Ouvrir les réglages" hint-size="160px,28px"></dc-import></div></sc-if>
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><dc-import name="Skeleton" kind="lines" hint-size="100%,96px"></dc-import></sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state": {"editor": "enum", "options": ["default", "missing", "error", "loading"], "default": "default"}, "source": {"editor": "text", "default": "brain · projets/atelier-api.md"}, "body": {"editor": "text", "default": "API de facturation pour les ateliers indépendants : devis, factures et relances automatiques, exposée à l’application mobile."}, "updated": {"editor": "text", "default": "12 déc. 2026"}, "$preview": {"width": 560, "height": 300}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"state": "default", "source": "brain · projets/atelier-api.md", "body": "API de facturation pour les ateliers indépendants : devis, factures et relances automatiques, exposée à l’application mobile.", "updated": "12 déc. 2026"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const s = prop('state') ?? 'default';
+return { points: String(this.props.points ?? 'Stack : Node 22, Fastify, PostgreSQL|Objectif du mois : facturation récurrente|Décision : pas d’ORM, requêtes SQL écrites à la main').split('|'),
+  copy: () => { try { navigator.clipboard.writeText('/brain-update').then(() => { if (this.props.onCopy) this.props.onCopy(); }, () => {}); } catch (e) {} },
+  cls: 'panel' + (s === 'error' ? ' is-error' : ''), isReady: s === 'default', isMissing: s === 'missing', isError: s === 'error', loading: s === 'loading',
+  source: s === 'missing' ? 'brain · aucune fiche' : (s === 'error' ? 'brain · introuvable' : (prop('source') ?? '')), body: prop('body') ?? '', updated: prop('updated') ?? '' };
+}
+}
+</script>
+</body>
+</html>

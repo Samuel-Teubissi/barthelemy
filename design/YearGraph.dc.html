@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Graphe annuel</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="yg">
+<div class="yg__months" aria-hidden="true"><sc-for list="{{ months }}" as="m" hint-placeholder-count="12"><span class="yg__month" style="--col: {{ m.col }}">{{ m.label }}</span></sc-for></div>
+<div class="yg__days" aria-hidden="true"><span>Lun</span><span></span><span>Mer</span><span></span><span>Ven</span><span></span><span></span></div>
+<div class="yg__grid" role="group" aria-label="Prompts par jour sur un an"><sc-for list="{{ cells }}" as="c" hint-placeholder-count="371"><button type="button" class="{{ c.cls }}" data-project style="--project-hue: {{ c.hv }}" aria-label="{{ c.aria }}" onClick="{{ c.pick }}" onMouseEnter="{{ c.enter }}" onMouseLeave="{{ c.leave }}" onFocus="{{ c.enter }}" onBlur="{{ c.leave }}"></button></sc-for></div>
+<sc-if value="{{ hasTip }}" hint-placeholder-val="{{ false }}"><div class="{{ tipCls }}" style="--tip-col: {{ tipCol }}; --tip-row: {{ tipRow }}"><dc-import name="DayTooltip" date="{{ tipDate }}" total="{{ tipTotal }}" rows="{{ tipRows }}" hint-size="320px,140px"></dc-import></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"selected": {"editor": "int", "default": -1, "min": -1, "max": 370}, "hovered": {"editor": "int", "default": -1, "min": -1, "max": 370}, "$preview": {"width": 1080, "height": 150}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"selected": -1, "hovered": -1};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const hueVar = (h) => (String(h) === 'multi' ? 'var(--hue-multi)' : 'var(--hue-project-' + h + ')');
+const given = prop('cells');
+const cells = given ?? Array.from({ length: 371 }, (_, i) => { const r = (i * 7919 + 13) % 97; return { l: r % 3 ? 0 : 1 + (r % 4), h: ['6', '3', '9'][r % 3], aria: 'Jour ' + (i + 1) }; });
+const sel = Number(prop('selected') ?? -1), hov = Number(prop('hovered') ?? -1);
+const months = prop('months') ?? 'janv.:0,févr.:5,mars:9,avr.:14,mai:18,juin:22,juil.:27,août:31,sept.:36,oct.:40,nov.:44,déc.:49';
+const call = (f, v) => () => { if (this.props[f]) this.props[f](v); };
+const col = Math.floor(hov / 7);
+return {
+  months: months.split(',').map((m) => { const [label, c] = m.split(':'); return { label: label, col: Number(c) + 1 }; }),
+  cells: cells.map((c, i) => ({ cls: 'cell' + (c.l ? ' cell--' + c.l : '') + (c.h === 'multi' && c.l ? ' cell--multi' : '') + (i === sel ? ' is-selected' : ''),
+    hv: hueVar(c.h || '6'), aria: c.aria, pick: call('onPick', i), enter: call('onHover', i), leave: call('onHover', -1) })),
+  hasTip: hov >= 0, tipCls: 'yg__tip' + (col > 30 ? ' yg__tip--left' : ''), tipCol: col, tipRow: hov % 7,
+  tipDate: prop('tipDate') ?? '', tipTotal: prop('tipTotal') ?? '', tipRows: prop('tipRows') ?? ''
+};
+}
+}
+</script>
+</body>
+</html>

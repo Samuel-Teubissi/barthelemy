@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Direction artistique · Couleurs sémantiques</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-accent-text)}a:hover{color:var(--color-accent-hover)}
+</style>
+</helmet>
+<div data-theme="dark" style="width: 1280px; min-height: 2320px; box-sizing: border-box; padding: var(--space-10); background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); font-size: var(--text-md); line-height: var(--leading-normal); display: flex; flex-direction: column; gap: var(--space-8)">
+<header style="display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-8)">
+<div style="display: flex; flex-direction: column; gap: var(--space-3)">
+<p style="margin: 0; font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-text-muted)">Étape 2 · Jetons sémantiques</p>
+<h1 style="margin: 0; font-family: var(--font-mono); font-size: var(--text-4xl); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); line-height: var(--leading-tight)">Rôles des couleurs</h1>
+<p style="margin: 0; font-size: var(--text-lg); color: var(--color-text-muted); max-width: 72ch">Les composants et les écrans n’utilisent que ces jetons, jamais les primitifs. Le thème clair redéfinit uniquement cette liste. Chaque contraste est calculé : texte AA (4,5:1), éléments graphiques et focus 3:1.</p>
+</div>
+
+</header>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6)">
+<section data-theme="dark" style="background: var(--color-bg); color: var(--color-text); border: var(--border-width-1) solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); min-width: 0">
+<p style="margin: 0; font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-text-muted)">Thème sombre · par défaut</p>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-bg); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-bg</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Fond de l'application · --gray-950</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-surface); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-surface</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Cartes, panneaux · --gray-900</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-surface-raised); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-surface-raised</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Menus, info-bulles, modales · --gray-850</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-surface-hover); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-surface-hover</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Survol d'une ligne ou d'un bouton discret · --gray-800</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-border); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-border</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Séparateurs, contours de carte · --gray-800</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-border-strong); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-border-strong</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Contour de champ, case vide · --gray-700</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">1,8:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-text); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-text</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Texte principal · --gray-50</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">16,7:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-text-muted); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-text-muted</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Texte secondaire, libellés · --gray-300</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">9,6:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-text-subtle); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-text-subtle</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Icônes, axes du graphe (pas de texte courant) · --gray-400</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">6,7:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-accent); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-accent</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Bouton principal, sélection · --violet-400</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">5,7:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-accent-hover); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-accent-hover</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Survol du bouton principal · --violet-300</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">9,0:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-accent-text); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-accent-text</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Liens, texte en couleur d'accent · --violet-300</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">9,0:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-text-on-accent); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-text-on-accent</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Texte posé sur l'accent · --gray-950</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">6,2:1 sur accent</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-focus); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-focus</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Anneau de focus clavier · --blue-400</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">8,3:1 sur bg</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-success); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-success</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Badge « À jour » · --cyan-400</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">10,0:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-warning); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-warning</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Badge « Obsolète » · --amber-400</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">9,0:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-danger); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-danger</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Erreurs, bouton de suppression · --red-400</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">6,7:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-multi); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-multi</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Jour à plusieurs projets (réservé) · --green-400</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">8,9:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-cell-empty); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-cell-empty</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Case de graphe sans activité · --gray-850</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--logo-ink); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--logo-ink</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Cases et pattes du logo, nom · --gray-50</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">17,9:1 sur bg</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--logo-core); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--logo-core</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Case centrale du logo · --violet-600</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">4,2:1 sur bg</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-accent-soft); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-accent-soft</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Fond de badge ou de sélection · 16 % de --color-accent</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-success-soft); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-success-soft</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Fond de badge ou de sélection · 14 % de --color-success</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-warning-soft); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-warning-soft</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Fond de badge ou de sélection · 14 % de --color-warning</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-danger-soft); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-danger-soft</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Fond de badge ou de sélection · 14 % de --color-danger</span></div>
+
+</div>
+</section>
+<section data-theme="light" style="background: var(--color-bg); color: var(--color-text); border: var(--border-width-1) solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); min-width: 0">
+<p style="margin: 0; font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-text-muted)">Thème clair</p>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-bg); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-bg</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Fond de l'application · --gray-50</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-surface); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-surface</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Cartes, panneaux · --gray-0</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-surface-raised); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-surface-raised</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Menus, info-bulles, modales · --gray-0</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-surface-hover); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-surface-hover</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Survol d'une ligne ou d'un bouton discret · --gray-100</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-border); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-border</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Séparateurs, contours de carte · --gray-200</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-border-strong); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-border-strong</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Contour de champ, case vide · --gray-300</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">1,9:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-text); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-text</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Texte principal · --gray-950</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">19,3:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-text-muted); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-text-muted</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Texte secondaire, libellés · --gray-600</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">6,5:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-text-subtle); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-text-subtle</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Icônes, axes du graphe (pas de texte courant) · --gray-500</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">4,1:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-accent); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-accent</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Bouton principal, sélection · --violet-600</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">4,6:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-accent-hover); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-accent-hover</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Survol du bouton principal · --violet-700</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">6,6:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-accent-text); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-accent-text</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Liens, texte en couleur d'accent · --violet-700</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">6,6:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-text-on-accent); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-text-on-accent</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Texte posé sur l'accent · --gray-0</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">4,6:1 sur accent</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-focus); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-focus</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Anneau de focus clavier · --blue-600</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">3,7:1 sur bg</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-success); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-success</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Badge « À jour » · --cyan-700</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">5,8:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-warning); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-warning</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Badge « Obsolète » · --amber-700</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">5,5:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-danger); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-danger</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Erreurs, bouton de suppression · --red-700</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">6,1:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-multi); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-multi</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Jour à plusieurs projets (réservé) · --green-700</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">4,7:1 sur surface</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-cell-empty); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-cell-empty</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Case de graphe sans activité · --gray-100</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--logo-ink); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--logo-ink</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Cases et pattes du logo, nom · --gray-950</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">17,9:1 sur bg</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--logo-core); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--logo-core</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Case centrale du logo · --violet-400</span></div>
+<span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap">2,9:1 sur bg</span>
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-accent-soft); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-accent-soft</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Fond de badge ou de sélection · 16 % de --color-accent</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-success-soft); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-success-soft</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Fond de badge ou de sélection · 14 % de --color-success</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-warning-soft); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-warning-soft</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Fond de badge ou de sélection · 14 % de --color-warning</span></div>
+
+</div>
+<div style="display: grid; grid-template-columns: var(--space-7) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-width-1) solid var(--color-border)">
+<div style="width: var(--space-7); height: var(--space-7); background: var(--color-danger-soft); border: var(--border-width-1) solid var(--color-border-strong)"></div>
+<div style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-medium)">--color-danger-soft</span><span style="font-size: var(--text-xs); color: var(--color-text-muted)">Fond de badge ou de sélection · 14 % de --color-danger</span></div>
+
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2320}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

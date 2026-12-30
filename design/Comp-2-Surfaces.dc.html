@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Composants · Surfaces et retours</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+<link rel="stylesheet" href="./catalogue.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-accent-text)}a:hover{color:var(--color-accent-hover)}
+</style>
+</helmet>
+<div class="cat" data-theme="dark">
+<header class="cat__head"><p class="cat__eyebrow">Étape 3 · Composants · 2/6</p><h1 class="cat__title">Surfaces et retours</h1><p class="cat__lead">Info-bulles, menus, fenêtres modales, notifications, squelettes et états vides. Les surfaces flottantes utilisent la surface surélevée, une bordure forte et une ombre.</p></header>
+<section class="cat__section"><h2 class="cat__h2">Info-bulle<span class="cat__src">maître : Tooltip</span></h2><div class="cat__grid cat__grid--3"><div class="cat__item"><span class="cat__label">Explication</span><dc-import name="Tooltip"  hint-size="280px,96px"></dc-import></div><div class="cat__item"><span class="cat__label">Titre seul</span><dc-import name="Tooltip" title="Copié" text="" hint-size="120px,36px"></dc-import></div><div class="cat__item"><span class="cat__label">Avec détail</span><dc-import name="Tooltip" title="Obsolète" text="5 commits depuis le dernier état généré." meta="Dernier état : 15 déc. à 18:02" hint-size="280px,80px"></dc-import></div></div></section>
+<section class="cat__section"><h2 class="cat__h2">Menu déroulant<span class="cat__src">maître : Menu · ici le menu d’export</span></h2><div class="cat__grid cat__grid--4"><div class="cat__item"><span class="cat__label">Normal</span><dc-import name="Menu"  hint-size="240px,196px"></dc-import></div><div class="cat__item"><span class="cat__label">Survol</span><dc-import name="Menu" hover="1" hint-size="240px,196px"></dc-import></div><div class="cat__item"><span class="cat__label">Focus clavier</span><dc-import name="Menu" focus="0" hint-size="240px,196px"></dc-import></div><div class="cat__item"><span class="cat__label">Option désactivée</span><dc-import name="Menu" disabled-index="3" label="Exporter · CSV indisponible" hint-size="240px,196px"></dc-import></div></div></section>
+<section class="cat__section"><h2 class="cat__h2">Fenêtre modale<span class="cat__src">maître : Modal</span></h2><div class="cat__grid cat__grid--2"><div class="cat__item cat__item--fill"><span class="cat__label">Confirmation d’une action risquée</span><dc-import name="Modal"  hint-size="100%,300px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Confirmation simple</span><dc-import name="Modal" title="Importer l’historique ?" text="Barthélemy va lire les sessions existantes de Claude Code (3 120 prompts trouvés). Cela prend environ une minute." primary="Importer" secondary="Plus tard" danger="{{ false }}" hint-size="100%,300px"></dc-import></div></div></section>
+<section class="cat__section"><h2 class="cat__h2">Notification temporaire<span class="cat__src">maître : Toast</span></h2><div class="cat__grid cat__grid--3"><div class="cat__item"><span class="cat__label">Succès</span><dc-import name="Toast"  hint-size="352px,72px"></dc-import></div><div class="cat__item"><span class="cat__label">Avertissement</span><dc-import name="Toast" variant="warning" title="Hooks partiellement installés" text="2 sur 3 : le hook de fin de session manque." hint-size="352px,72px"></dc-import></div><div class="cat__item"><span class="cat__label">Erreur</span><dc-import name="Toast" variant="danger" title="Import échoué" text="Le fichier de session 2026-11-03 est illisible." hint-size="352px,72px"></dc-import></div><div class="cat__item"><span class="cat__label">Information</span><dc-import name="Toast" variant="info" title="Fiche brain mise à jour" text="atelier-api · 12 déc. 2026" hint-size="352px,72px"></dc-import></div><div class="cat__item"><span class="cat__label">En cours</span><dc-import name="Toast" variant="loading" title="Import de l’historique…" text="1 204 / 3 120 prompts" hint-size="352px,72px"></dc-import></div></div></section>
+<section class="cat__section"><h2 class="cat__h2">Squelette de chargement<span class="cat__src">maître : Skeleton</span></h2><p class="cat__note">Les squelettes respirent lentement ; avec « réduire les animations », ils restent fixes.</p><div class="cat__grid cat__grid--4"><div class="cat__item cat__item--fill"><span class="cat__label">Texte</span><dc-import name="Skeleton"  hint-size="100%,96px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Carte projet</span><dc-import name="Skeleton" kind="card" hint-size="100%,180px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Graphe</span><dc-import name="Skeleton" kind="graph" hint-size="100%,120px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Ligne de prompt</span><dc-import name="Skeleton" kind="row" hint-size="100%,40px"></dc-import></div></div></section>
+<section class="cat__section"><h2 class="cat__h2">État vide<span class="cat__src">maître : EmptyState</span></h2><div class="cat__grid cat__grid--2"><div class="cat__item cat__item--fill"><span class="cat__label">Vide</span><dc-import name="EmptyState"  hint-size="100%,260px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Erreur</span><dc-import name="EmptyState" variant="error" title="Serveur injoignable" text="Barthélemy n’arrive pas à joindre son serveur local sur le port 4317. Il est peut-être arrêté." action="Réessayer" action-icon="refresh" secondary="Voir le journal" hint-size="100%,260px"></dc-import></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2420}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

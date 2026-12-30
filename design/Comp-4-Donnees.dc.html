@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Composants · Données</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+<link rel="stylesheet" href="./catalogue.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-accent-text)}a:hover{color:var(--color-accent-hover)}
+</style>
+</helmet>
+<div class="cat" data-theme="dark">
+<header class="cat__head"><p class="cat__eyebrow">Étape 3 · Composants · 4/6</p><h1 class="cat__title">Données</h1><p class="cat__lead">Les composants de la fiche projet et du tableau de bord. Les chiffres sont en IBM Plex Mono à chasse fixe pour rester alignés d’une carte à l’autre.</p></header>
+<section class="cat__section"><h2 class="cat__h2">Tuile de statistique<span class="cat__src">maître : StatTile</span></h2><div class="cat__grid cat__grid--5"><div class="cat__item cat__item--fill"><span class="cat__label">Normale</span><dc-import name="StatTile"  hint-size="100%,120px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Durée incertaine</span><dc-import name="StatTile" label="Temps total" value="37 h 12" meta="sur 96 sessions" estimate="{{ true }}" hint-size="100%,120px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Sessions</span><dc-import name="StatTile" label="Sessions" value="96" meta="dont 9 cette semaine" hint-size="100%,120px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Chargement</span><dc-import name="StatTile" state="loading" hint-size="100%,120px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Vide</span><dc-import name="StatTile" state="empty" hint-size="100%,120px"></dc-import></div></div></section>
+<section class="cat__section"><h2 class="cat__h2">Carte projet<span class="cat__src">maître : ProjectCard</span></h2><div class="cat__grid cat__grid--3"><div class="cat__item cat__item--fill"><span class="cat__label">Normale</span><dc-import name="ProjectCard"  hint-size="100%,232px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Survol</span><dc-import name="ProjectCard" project="carnet-mobile" hue="3" path="D:\dev\carnet-mobile" agent="Cursor" prompts="188" time="12 h 05" last="hier" state="hover" hint-size="100%,232px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Focus clavier</span><dc-import name="ProjectCard" project="site-vitrine" hue="9" path="D:\clients\site-vitrine" prompts="97" time="6 h 40" last="il y a 3 j" state="focus" hint-size="100%,232px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Obsolète et durée estimée</span><dc-import name="ProjectCard" project="pipeline-video" hue="1" path="D:\dev\pipeline-video" prompts="264" time="21 h 10" last="il y a 8 j" status="stale" commits="12" estimate="{{ true }}" hint-size="100%,232px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Chargement</span><dc-import name="ProjectCard" state="loading" hint-size="100%,232px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Autre agent</span><dc-import name="ProjectCard" project="scraper-prix" hue="8" path="D:\dev\scraper-prix" agent="Codex" prompts="41" time="2 h 15" last="il y a 5 h" hint-size="100%,232px"></dc-import></div></div></section>
+<section class="cat__section"><h2 class="cat__h2">Ligne d’historique de prompt<span class="cat__src">maître : PromptRow</span></h2><div class="cat__grid cat__grid--1"><div class="cat__item cat__item--fill"><span class="cat__label">Normale</span><dc-import name="PromptRow"  hint-size="100%,72px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Survol</span><dc-import name="PromptRow" time="14:10" duration="12 min" state="hover" text="Le graphe ne se met pas à jour quand je change d’année dans le sélecteur. Trouve pourquoi et corrige, avec un test." hint-size="100%,72px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Focus clavier sur le texte</span><dc-import name="PromptRow" time="13:52" duration="2 min" state="focus" text="Renomme la table sessions en work_sessions et mets à jour toutes les requêtes." hint-size="100%,72px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Slash command</span><dc-import name="PromptRow" time="13:40" duration="1 min" kind="slash" text="Mets à jour la fiche du projet avec la décision sur l’ORM." hint-size="100%,72px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Dépliée</span><dc-import name="PromptRow" time="11:05" duration="18 min" state="expanded" hint-size="100%,120px"></dc-import></div></div></section>
+<section class="cat__section"><h2 class="cat__h2">Bloc « Contexte du projet »<span class="cat__src">maître : ContextBlock</span></h2><div class="cat__grid cat__grid--2"><div class="cat__item cat__item--fill"><span class="cat__label">Normal</span><dc-import name="ContextBlock"  hint-size="100%,280px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Projet sans fiche brain</span><dc-import name="ContextBlock" state="missing" hint-size="100%,180px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Erreur : brain introuvable</span><dc-import name="ContextBlock" state="error" hint-size="100%,180px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Chargement</span><dc-import name="ContextBlock" state="loading" hint-size="100%,180px"></dc-import></div></div></section>
+<section class="cat__section"><h2 class="cat__h2">Bloc « État d’avancement »<span class="cat__src">maître : StateBlock</span></h2><div class="cat__grid cat__grid--2"><div class="cat__item cat__item--fill"><span class="cat__label">À jour</span><dc-import name="StateBlock"  hint-size="100%,230px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Obsolète</span><dc-import name="StateBlock" state="stale" hint-size="100%,230px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Génération en cours</span><dc-import name="StateBlock" state="running" hint-size="100%,230px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">CLI non connecté</span><dc-import name="StateBlock" state="nocli" hint-size="100%,200px"></dc-import></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3150}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

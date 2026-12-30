@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Badge d’état</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<span class="{{ cls }}"><dc-import name="Icon" icon="{{ icon }}" size="sm" hint-size="14px,14px"></dc-import><span>{{ label }}</span><sc-if value="{{ hasCount }}" hint-placeholder-val="{{ false }}"><span class="badge__count">+{{ commits }} commits</span></sc-if></span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind": {"editor": "enum", "options": ["ok", "stale", "estimate", "error"], "default": "ok"}, "commits": {"editor": "int", "default": 3, "min": 1, "max": 999}, "$preview": {"width": 220, "height": 32}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"kind": "ok", "commits": 3};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const k = prop('kind') ?? 'ok';
+const D = { ok: ['badge--ok', 'check', 'À jour'], stale: ['badge--stale', 'alert', 'Obsolète'], estimate: ['badge--estimate', 'clock', 'Estimé'], error: ['badge--danger', 'x', 'Échec'] }[k];
+return { cls: 'badge ' + D[0], icon: D[1], label: this.props.label ?? D[2], hasCount: k === 'stale' && !this.props.label, commits: Number(prop('commits') ?? 3) };
+}
+}
+</script>
+</body>
+</html>

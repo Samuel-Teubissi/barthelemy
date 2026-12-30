@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Contrôle segmenté</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{ cls }}" role="radiogroup" aria-label="{{ aria }}">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="2"><button type="button" role="radio" onClick="{{ it.pick }}" aria-checked="{{ it.sel }}" class="{{ it.cls }}">{{ it.label }}</button></sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"options": {"editor": "text", "default": "Jour,Heure"}, "selected": {"editor": "int", "default": 0, "min": 0, "max": 5}, "aria": {"editor": "text", "default": "Vue du graphe"}, "state": {"editor": "enum", "options": ["default", "hover", "focus", "disabled"], "default": "default"}, "$preview": {"width": 200, "height": 36}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"options": "Jour,Heure", "selected": 0, "aria": "Vue du graphe", "state": "default"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const s = prop('state') ?? 'default', sel = Number(prop('selected') ?? 0);
+const opts = (prop('options') ?? 'Jour,Heure').split(',');
+const other = sel === 0 ? 1 : 0;
+return {
+  cls: 'seg' + (s === 'disabled' ? ' is-disabled' : ''), aria: prop('aria') ?? '',
+  items: opts.map((o, i) => ({ label: o.trim(), sel: i === sel, pick: () => { if (prop('onSelect')) prop('onSelect')(i); },
+    cls: 'seg__item' + (i === sel ? ' is-selected' : '') + (s === 'hover' && i === other ? ' is-hover' : '') + (s === 'focus' && i === sel ? ' is-focus' : '') }))
+};
+}
+}
+</script>
+</body>
+</html>

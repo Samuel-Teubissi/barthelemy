@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Navigation principale</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav class="nav" aria-label="Navigation principale"><sc-for list="{{ items }}" as="it" hint-placeholder-count="2"><a href="{{ it.href }}" class="{{ it.cls }}" aria-current="{{ it.cur }}">{{ it.label }}</a></sc-for></nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"items": {"editor": "text", "default": "Tableau de bord,Réglages"}, "current": {"editor": "int", "default": 0, "min": -1, "max": 9}, "hover": {"editor": "int", "default": -1, "min": -1, "max": 9}, "focus": {"editor": "int", "default": -1, "min": -1, "max": 9}, "$preview": {"width": 300, "height": 40}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"items": "Tableau de bord,Réglages", "current": 0, "hover": -1, "focus": -1};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const c = Number(prop('current') ?? 0), h = Number(prop('hover') ?? -1), f = Number(prop('focus') ?? -1);
+return { items: (prop('items') ?? '').split(',').map((l, i) => ({ label: l, cur: i === c ? 'page' : 'false', href: ['Tableau-de-bord.dc.html', 'Reglages.dc.html'][i] ?? '#',
+  cls: 'nav__link' + (i === c ? ' is-current' : '') + (i === h ? ' is-hover' : '') + (i === f ? ' is-focus' : '') })) };
+}
+}
+</script>
+</body>
+</html>

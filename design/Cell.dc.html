@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Case de contribution</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<button type="button" class="{{ cls }}" data-project style="--project-hue: {{ hv }}" aria-label="{{ aria }}"></button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"level": {"editor": "int", "default": 3, "min": 0, "max": 4}, "hue": {"editor": "enum", "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "multi"], "default": "6"}, "state": {"editor": "enum", "options": ["default", "hover", "focus", "selected"], "default": "default"}, "today": {"editor": "boolean", "default": false}, "size": {"editor": "enum", "options": ["md", "lg"], "default": "md"}, "aria": {"editor": "text", "default": "9 déc. 2026 : 12 prompts"}, "$preview": {"width": 40, "height": 40}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"level": 3, "hue": "6", "state": "default", "today": false, "size": "md", "aria": "9 déc. 2026 : 12 prompts"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const hueVar = (h) => (String(h) === 'multi' ? 'var(--hue-multi)' : 'var(--hue-project-' + h + ')');const st = (s) => (['hover', 'focus', 'active', 'selected'].includes(s) ? ' is-' + s : '');
+const l = Number(prop('level') ?? 3), h = prop('hue') ?? '6';
+return { cls: 'cell' + (l > 0 ? ' cell--' + l : '') + (h === 'multi' && l > 0 ? ' cell--multi' : '') + ((prop('size') ?? 'md') === 'lg' ? ' cell--lg' : '') + ((prop('today') ?? false) ? ' cell--today' : '') + st(prop('state') ?? 'default'),
+  hv: hueVar(h), aria: prop('aria') ?? '' };
+}
+}
+</script>
+</body>
+</html>

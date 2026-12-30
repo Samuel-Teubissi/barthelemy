@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Info-bulle</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="tooltip" role="tooltip"><span class="tooltip__title">{{ title }}</span><sc-if value="{{ hasText }}" hint-placeholder-val="{{ true }}"><span>{{ text }}</span></sc-if><sc-if value="{{ hasMeta }}" hint-placeholder-val="{{ false }}"><span class="tooltip__meta">{{ meta }}</span></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title": {"editor": "text", "default": "Durée estimée"}, "text": {"editor": "text", "default": "Calculée à partir des écarts entre prompts : les pauses de plus de 30 min ne comptent pas."}, "meta": {"editor": "text", "default": ""}, "$preview": {"width": 280, "height": 100}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"title": "Durée estimée", "text": "Calculée à partir des écarts entre prompts : les pauses de plus de 30 min ne comptent pas.", "meta": ""};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+return { title: prop('title') ?? '', text: prop('text') ?? '', hasText: !!prop('text'), meta: prop('meta') ?? '', hasMeta: !!prop('meta') };
+}
+}
+</script>
+</body>
+</html>

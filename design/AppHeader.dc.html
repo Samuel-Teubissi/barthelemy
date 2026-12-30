@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>En-tête de l’application</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header class="appbar">
+<dc-import name="I18n" hint-size="0px,0px"></dc-import>
+<a href="Tableau-de-bord.dc.html" class="brand" aria-label="Barthélemy, tableau de bord"><dc-import name="Logo" hint-size="150px,24px"></dc-import></a>
+<dc-import name="Nav" current="{{ current }}" hint-size="260px,32px"></dc-import>
+<div class="appbar__end"><dc-import name="SearchField" size="sm" placeholder="Rechercher un projet" shortcut="Ctrl K" hint-size="280px,28px"></dc-import><dc-import name="Button" variant="ghost" size="sm" icon-only="{{ true }}" icon="{{ themeIcon }}" label="{{ themeLabel }}" on-press="{{ toggleTheme }}" hint-size="28px,28px"></dc-import></div>
+</header>
+<sc-if value="{{ wiping }}" hint-placeholder-val="{{ false }}"><div class="{{ wipeCls }}" data-theme="{{ target }}" style="--cols: {{ cols }}" aria-hidden="true"><sc-for list="{{ cells }}" as="c" hint-placeholder-count="0"><span class="wipe__cell" style="--k: {{ c.k }}"></span></sc-for></div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current": {"editor": "int", "default": 0, "min": -1, "max": 9}, "$preview": {"width": 1280, "height": 56}}'>
+class Component extends DCLogic {
+state = { theme: null, wipe: null };
+componentDidMount() { this.setState({ theme: this.host().getAttribute('data-theme') || 'dark' }); }
+componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+/* Le thème se pose sur l’ancêtre qui le porte déjà, sinon sur toute la page. */
+host() { const bar = document.querySelector('.appbar'); return (bar && bar.closest('[data-theme]')) || document.documentElement; }
+toggleTheme = () => {
+  if (this.state.wipe) return;
+  const host = this.host(), target = (host.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
+  const apply = () => { host.setAttribute('data-theme', target); this.setState({ theme: target }); };
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
+  const css = getComputedStyle(document.documentElement);
+  const num = (name, d) => parseFloat(css.getPropertyValue(name)) || d;
+  /* --space-9 est en rem. */
+  const size = num('--space-9', 3) * (parseFloat(css.fontSize) || 16), step = num('--duration-wipe', 520) + num('--duration-wipe-cell', 180);
+  const cols = Math.ceil(window.innerWidth / size), rows = Math.ceil(window.innerHeight / size);
+  const span = Math.max(1, cols + rows - 2);
+  /* Distance à l’angle supérieur droit, là où se trouve le bouton. */
+  const cells = Array.from({ length: cols * rows }, (_, i) => ({ k: ((cols - 1 - (i % cols) + Math.floor(i / cols)) / span).toFixed(3) }));
+  this.setState({ wipe: { phase: 'in', target, cols, cells } });
+  this.t1 = setTimeout(() => { apply(); this.setState({ wipe: { phase: 'out', target, cols, cells } }); }, step);
+  this.t2 = setTimeout(() => this.setState({ wipe: null }), step * 2);
+};
+renderVals() {
+const DEF = {"current": 0};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const w = this.state.wipe, light = this.state.theme === 'light';
+return { current: Number(prop('current') ?? 0), toggleTheme: this.toggleTheme, themeIcon: light ? 'moon' : 'sun', themeLabel: light ? 'Passer au thème sombre' : 'Passer au thème clair',
+  wiping: !!w, wipeCls: w ? 'wipe is-' + w.phase : 'wipe', target: w ? w.target : 'dark', cols: w ? w.cols : 1, cells: w ? w.cells : [] };
+}
+}
+</script>
+</body>
+</html>

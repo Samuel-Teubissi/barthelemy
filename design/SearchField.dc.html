@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Champ de recherche</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="field-wrap">
+<label class="{{ cls }}"><dc-import name="Icon" icon="search" hint-size="16px,16px"></dc-import><input type="search" placeholder="{{ placeholder }}" defaultValue="{{ value }}" disabled="{{ disabled }}" aria-invalid="{{ invalid }}" aria-label="{{ placeholder }}" onInput="{{ input }}">
+<sc-if value="{{ hasKbd }}" hint-placeholder-val="{{ false }}"><span class="field__kbd">{{ kbd }}</span></sc-if>
+</label>
+<sc-if value="{{ invalid }}" hint-placeholder-val="{{ false }}"><span class="field-help is-error"><dc-import name="Icon" icon="alert" size="sm" hint-size="14px,14px"></dc-import>{{ help }}</span></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"placeholder": {"editor": "text", "default": "Rechercher dans les prompts"}, "value": {"editor": "text", "default": ""}, "shortcut": {"editor": "text", "default": "Ctrl K"}, "size": {"editor": "enum", "options": ["md", "sm"], "default": "md"}, "state": {"editor": "enum", "options": ["default", "hover", "focus", "disabled", "error"], "default": "default"}, "help": {"editor": "text", "default": "Aucun résultat pour cette recherche"}, "$preview": {"width": 320, "height": 64}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"placeholder": "Rechercher dans les prompts", "value": "", "shortcut": "Ctrl K", "size": "md", "state": "default", "help": "Aucun résultat pour cette recherche"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const s = prop('state') ?? 'default';
+const k = prop('shortcut') ?? 'Ctrl K';
+return {
+  cls: 'field' + ((prop('size') ?? 'md') === 'sm' ? ' field--sm' : '') + (s === 'hover' || s === 'focus' ? ' is-' + s : '') + (s === 'error' ? ' is-error' : '') + (s === 'disabled' ? ' is-disabled' : ''),
+  placeholder: prop('placeholder') ?? 'Rechercher dans les prompts', value: prop('value') ?? '',
+  disabled: s === 'disabled', invalid: s === 'error', help: prop('help') ?? '', input: (e) => { if (this.props.onSearch) this.props.onSearch(e.target.value); }, hasKbd: !!k && s !== 'disabled', kbd: k
+};
+}
+}
+</script>
+</body>
+</html>

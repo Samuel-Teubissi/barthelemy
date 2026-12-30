@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bandeau d’alerte</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{ cls }}" role="alert"><dc-import name="Icon" icon="alert" hint-size="16px,16px"></dc-import><div class="alert__body"><strong class="alert__title">{{ title }}</strong><span class="alert__text">{{ text }}</span></div><dc-import name="Button" variant="secondary" size="sm" label="{{ action }}" href="{{ href }}" on-press="{{ run }}" hint-size="150px,28px"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant": {"editor": "enum", "options": ["danger", "warning"], "default": "danger"}, "title": {"editor": "text", "default": "Import de l’historique incomplet"}, "text": {"editor": "text", "default": "3 fichiers de session sont illisibles. Les autres ont été importés."}, "action": {"editor": "text", "default": "Relancer l’import"}, "$preview": {"width": 760, "height": 80}}'>
+class Component extends DCLogic {
+renderVals() { const p = this.props;
+return { cls: 'alert' + ((p.variant ?? 'danger') === 'warning' ? ' alert--warning' : ''), title: p.title ?? 'Import de l’historique incomplet', text: p.text ?? '3 fichiers de session sont illisibles. Les autres ont été importés.', action: p.action ?? 'Relancer l’import', href: p.href ?? '', run: () => { if (p.onAction) p.onAction(); } }; }
+}
+</script>
+</body>
+</html>

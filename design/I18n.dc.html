@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Traduction de l’interface</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<span hidden></span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 200, "height": 24}}'>
+/* Traduction de l’interface. Le français est la source ; l’anglais est appliqué sur le texte affiché.
+   Les prompts, fiches et noms de projet ne sont pas dans le dictionnaire : ils restent tels quels. */
+const EN = {"Tableau de bord": "Dashboard", "Réglages": "Settings", "Navigation principale": "Main navigation", "Barthélemy, tableau de bord": "Barthélemy, dashboard", "Rechercher un projet": "Search a project", "Aucun résultat pour cette recherche": "No results for this search", "Passer au thème sombre": "Switch to dark theme", "Passer au thème clair": "Switch to light theme", "Fil d’Ariane": "Breadcrumb", "Projets": "Projects", "un projet exclu n’apparaît plus, ses prompts restent enregistrés": "an excluded project is hidden, its prompts are kept", "Langue, comptage et démarrage": "Language, counting and startup", "Langue de l’interface": "Interface language", "Tes prompts et tes fiches restent dans leur langue d’origine.": "Your prompts and sheets stay in their original language.", "Compter les slash commands": "Count slash commands", "Si désactivé, /brain-update et les autres commandes ne comptent pas comme des prompts.": "When off, /brain-update and other commands don’t count as prompts.", "Masquer les secrets dans les exports": "Mask secrets in exports", "Clés, jetons et mots de passe repérés sont remplacés par des points.": "Detected keys, tokens and passwords are replaced with dots.", "Démarrer avec Windows": "Start with Windows", "Barthélemy se lance en arrière-plan, avec une icône dans la zone de notification.": "Barthélemy runs in the background, with a notification area icon.", "Brain et CLI": "Brain and CLI", "Dossier du brain": "Brain folder", "Les fiches projet sont lues dans le sous-dossier projets.": "Project sheets are read from the projets subfolder.", "Chemin du CLI Claude (facultatif)": "Claude CLI path (optional)", "Chemin du CLI Claude": "Claude CLI path", "Nécessaire pour « Générer le nouvel état ».": "Required for “Generate new status”.", "Tester la connexion": "Test connection", "CLI connecté": "CLI connected", "claude.exe répond.": "claude.exe responds.", "Hooks de Claude Code": "Claude Code hooks", "Ouvre la session du projet": "Opens the project session", "Enregistre chaque prompt": "Records every prompt", "Calcule la durée de la session": "Computes the session length", "Installé": "Installed", "Manquant": "Missing", "Réinstaller les hooks": "Reinstall hooks", "Hooks à jour": "Hooks up to date", "Hooks réinstallés": "Hooks reinstalled", "3 sur 3 en place.": "3 of 3 in place.", "Premier lancement à refaire ?": "Run first setup again?", "Relancer l’assistant": "Restart the wizard", "Réglage enregistré": "Setting saved", "Nom du projet": "Project name", "Suivi": "Tracking", "Activé": "On", "Désactivé": "Off", "Projet suivi": "Project tracked", "Projet exclu": "Project excluded", "Couleur enregistrée": "Color saved", "Couleur du projet": "Project color", "Corail": "Coral", "Ambre": "Amber", "Azur": "Azure", "Bleu": "Blue", "Orchidée": "Orchid", "Framboise": "Raspberry", "Teinte": "Hue", "Code couleur": "Color code", "Couleur personnalisée": "Custom color", "Annuler": "Cancel", "Appliquer": "Apply", "Cette couleur est trop grise : choisis une teinte plus vive.": "This color is too grey: pick a brighter hue.", "Le vert est réservé aux jours à plusieurs projets : teinte voisine retenue.": "Green is reserved for multi-project days: a nearby hue was used.", "Seule la teinte est gardée, pour que les quatre intensités restent lisibles.": "Only the hue is kept, so the four intensities stay readable.", "Détail du jour": "Day details", "Projets du jour": "Projects of the day", "Fermer le détail": "Close details", "Aucune activité ce jour-là.": "No activity that day.", "Aucune activité": "No activity", "Copier le prompt": "Copy prompt", "Voir le prompt complet": "View full prompt", "Exporter cette journée": "Export this day", "Dernière activité": "Last activity", "Temps passé": "Time spent", "Temps passé (estimé)": "Time spent (estimated)", "(estimé)": "(estimated)", "Nom": "Name", "Trier les projets": "Sort projects", "Ordre ascendant, passer en descendant": "Ascending, switch to descending", "Ordre descendant, passer en ascendant": "Descending, switch to ascending", "Prompts par jour sur un an": "Prompts per day over a year", "Activité par jour de la semaine et par heure": "Activity by weekday and hour", "Jour": "Day", "Heure": "Hour", "Vue du graphe": "Graph view", "Période du graphe": "Graph period", "Global": "All", "Mois": "Month", "Semaine": "Week", "Moins": "Less", "Plus": "More", "Plusieurs projets": "Several projects", "Lun": "Mon", "Mar": "Tue", "Mer": "Wed", "Jeu": "Thu", "Ven": "Fri", "Sam": "Sat", "Dim": "Sun", "Historique des prompts": "Prompt history", "survole une case pour le détail": "hover a cell for details", "Rechercher dans les prompts": "Search prompts", "Aucun prompt ne correspond à cette recherche sur cette période.": "No prompt matches this search in this period.", "Tout l’historique": "All history", "7 derniers jours": "Last 7 days", "30 derniers jours": "Last 30 days", "Les 30 derniers jours": "The last 30 days", "Cette année": "This year", "Choisis une période": "Pick a period", "Jours actifs": "Active days", "Prompts par jour actif": "Prompts per active day", "+86 cette semaine": "+86 this week", "Aucune donnée pour l’instant": "No data yet", "Déplier le prompt": "Expand prompt", "Replier le prompt": "Collapse prompt", "Contexte": "Context", "Ouvrir la fiche": "Open sheet", "Ouvrir": "Open", "Copier la commande": "Copy command", "Ouvrir les réglages": "Open settings", "Aucune fiche liée": "No linked sheet", "Ce projet n’a pas encore de fiche dans le brain. Lance": "This project has no sheet in the brain yet. Run", "dans Claude Code depuis le dossier du projet.": "in Claude Code from the project folder.", "Brain introuvable : le dossier configuré n’existe plus. Vérifie son chemin dans les réglages.": "Brain not found: the configured folder no longer exists. Check its path in settings.", "brain · aucune fiche": "brain · no sheet", "brain · introuvable": "brain · not found", "Dossier brain introuvable": "Brain folder not found", "Les fiches projet ne peuvent pas être lues. Vérifie le chemin dans les réglages.": "Project sheets can’t be read. Check the path in settings.", "Pas encore de fiche dans le brain": "No sheet in the brain yet", "Lance /brain-update dans ce projet avec Claude Code : le contexte s’affichera ici.": "Run /brain-update in this project with Claude Code: the context will show here.", "Copier /brain-update": "Copy /brain-update", "Le dossier indiqué n’existe plus ou a été déplacé. Corrige son chemin dans les réglages.": "The folder no longer exists or was moved. Fix its path in settings.", "État d’avancement": "Progress status", "Générer le nouvel état": "Generate new status", "À jour": "Up to date", "Obsolète": "Outdated", "Estimé": "Estimated", "Échec": "Failed", "Dernier état : jamais généré": "Last status: never generated", "Connecter le CLI": "Connect the CLI", "Le CLI de Claude n’est pas connecté : Barthélemy en a besoin pour résumer l’avancement. Indique son chemin dans les réglages, puis relance la génération.": "The Claude CLI isn’t connected: Barthélemy needs it to summarize progress. Set its path in settings, then run the generation again.", "Génération de l’état…": "Generating status…", "Génération de l’état": "Status generation", "Nouvel état généré": "New status generated", "La génération a échoué": "Generation failed", "Rien n’est remplacé tant que tu n’as pas enregistré.": "Nothing is replaced until you save.", "Le CLI de Claude n’est pas connecté. Barthélemy en a besoin pour résumer l’avancement.": "The Claude CLI isn’t connected. Barthélemy needs it to summarize progress.", "Vérifie que Claude Code est installé : lance": "Check that Claude Code is installed: run", "dans un terminal.": "in a terminal.", "Ouvre les Réglages et indique le chemin dans « Chemin du CLI Claude ».": "Open Settings and set the path in “Claude CLI path”.", "Clique sur « Tester la connexion », puis relance la génération.": "Click “Test connection”, then run the generation again.", "Ignorer": "Discard", "Enregistrer l’état": "Save status", "État enregistré": "Status saved", "Lecture de la fiche brain": "Reading the brain sheet", "Analyse des commits": "Analyzing commits", "Relecture des prompts récents": "Reviewing recent prompts", "Rédaction du résumé": "Writing the summary", "commits depuis le dernier état": "commits since the last status", "Exporter l’historique": "Export history", "Format d’export": "Export format", "Période": "Period", "Masquer les secrets": "Mask secrets", "Les clés, jetons et mots de passe repérés sont remplacés par des points.": "Detected keys, tokens and passwords are replaced with dots.", "Attention : le fichier contiendra les secrets en clair.": "Warning: the file will contain secrets in plain text.", "Fermer": "Close", "Exporter": "Export", "Export simulé": "Simulated export", "Prompt complet": "Full prompt", "Texte du prompt": "Prompt text", "Prompt copié": "Prompt copied", "Commande copiée": "Command copied", "Copie impossible": "Copy failed", "Le navigateur a refusé l’accès au presse-papiers.": "The browser denied clipboard access.", "Import relancé": "Import restarted", "Import simulé": "Simulated import", "Import de l’historique incomplet": "History import incomplete", "3 fichiers de session sont illisibles. Les autres ont été importés.": "3 session files are unreadable. The others were imported.", "Relancer l’import": "Retry import", "Aucun projet suivi pour l’instant": "No tracked project yet", "Installe les hooks et importe ton historique : Barthélemy retrouvera tes projets et tes prompts.": "Install the hooks and import your history: Barthélemy will find your projects and prompts.", "Lancer le premier lancement": "Start first setup", "Aucun prompt pour ce projet": "No prompt for this project", "Le projet est suivi, mais aucune session n’a encore été enregistrée. Lance Claude Code dans son dossier.": "The project is tracked, but no session has been recorded yet. Run Claude Code in its folder.", "Retour au tableau de bord": "Back to dashboard", "Serveur injoignable": "Server unreachable", "Barthélemy ne répond pas sur localhost. Vérifie qu’il est lancé, puis réessaie. Tes données restent sur ta machine.": "Barthélemy isn’t responding on localhost. Check that it’s running, then retry. Your data stays on your machine.", "Réessayer": "Retry", "Toujours injoignable": "Still unreachable", "Aucune réponse sur localhost.": "No response on localhost.", "Chargement": "Loading", "Fermer la notification": "Dismiss notification", "Export prêt": "Export ready", "Durée estimée": "Estimated time", "Calculée à partir des écarts entre prompts : les pauses de plus de 30 min ne comptent pas.": "Computed from the gaps between prompts: pauses over 30 min don’t count.", "Installer les hooks": "Install hooks", "Barthélemy ajoute trois hooks à Claude Code pour noter tes sessions. Tes réglages existants sont conservés et une copie est faite avant.": "Barthélemy adds three hooks to Claude Code to record your sessions. Your settings are kept and backed up first.", "Début de session": "Session start", "Chaque prompt": "Every prompt", "Fin de session": "Session end", "✓ installé": "✓ installed", "à installer": "to install", "Hooks installés": "Hooks installed", "Importer ton historique": "Import your history", "3 120 prompts trouvés dans les sessions existantes de Claude Code. L’import se fait sur ta machine, rien n’est envoyé.": "3,120 prompts found in your Claude Code sessions. The import runs on your machine, nothing is sent.", "Import de l’historique": "History import", "Lancer l’import": "Start import", "Import en cours…": "Importing…", "Import terminé": "Import complete", "Lier le brain": "Link the brain", "Indique le dossier de tes fiches projet en Markdown : elles alimentent le bloc « Contexte ».": "Set the folder of your Markdown project sheets: they feed the “Context” block.", "7 fiches projet trouvées.": "7 project sheets found.", "Connecter le CLI (facultatif)": "Connect the CLI (optional)", "Le CLI Claude sert à générer l’état d’avancement d’un projet. Tu peux le faire plus tard dans les Réglages.": "The Claude CLI generates a project’s progress status. You can do this later in Settings.", "Historique": "History", "Retour": "Back", "Passer": "Skip", "Continuer": "Continue", "Terminer": "Finish"};
+const MONTHS = { 'janvier':'January','février':'February','mars':'March','avril':'April','mai':'May','juin':'June','juillet':'July','août':'August','septembre':'September','octobre':'October','novembre':'November','décembre':'December','janv.':'Jan','févr.':'Feb','avr.':'Apr','juil.':'Jul','sept.':'Sep','oct.':'Oct','nov.':'Nov','déc.':'Dec' };
+const DAYS = { lundi:'Monday', mardi:'Tuesday', mercredi:'Wednesday', jeudi:'Thursday', vendredi:'Friday', samedi:'Saturday', dimanche:'Sunday' };
+const M = '(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|janv\\.|févr\\.|avr\\.|juil\\.|sept\\.|oct\\.|nov\\.|déc\\.)';
+const DATE = new RegExp('((?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) )?(\\d{1,2}) ' + M + '(?![a-zé])', 'gi');
+/* Règles appliquées aux seuls textes courts de l’interface (moins de 90 caractères). */
+const RULES = [
+  [DATE, (all, d, n, m) => (d ? DAYS[d.trim().toLowerCase()] + ' ' : '') + n + ' ' + (MONTHS[m.toLowerCase()] || m)],
+  [new RegExp('^' + M + '$', 'i'), (m) => (MONTHS[m.toLowerCase()] || m).slice(0, 3)],
+  [new RegExp('^' + M + ' (\\d{4})', 'i'), (all, m, y) => (MONTHS[m.toLowerCase()] || m) + ' ' + y],
+  [/ : à venir$/, ': upcoming'], [/ : aucune activité$/, ': no activity'], [/ : (\d+) prompts$/, ': $1 prompts'],
+  [/, heure par heure$/, ', hour by hour'], [/^Activité du (.+) heure par heure$/, 'Activity on $1, hour by hour'],
+  [/(\d\d?:\d\d)?\s+à (\d\d:\d\d)$/, '$1 at $2'],
+  [/^il y a (.+)$/, '$1 ago'], [/^Dernière activité (.+)$/, 'Last activity $1'],
+  [/projets suivis · trier par/, 'tracked projects · sort by'], [/^projets suivis/, 'tracked projects'],
+  [/prompts sur ce projet en/, 'prompts on this project in'], [/prompts affichés sur/, 'prompts shown of'],
+  [/prompts en (?=(\d{4}|January|February|March|April|May|June|July|August|September|October|November|December))/, 'prompts in '],
+  [/prompts cette semaine/, 'prompts this week'], [/prompts aujourd’hui/, 'prompts today'], [/^prompts en$/, 'prompts in'],
+  [/(\d+) projets\b/, '$1 projects'],
+  [/^Fiche mise à jour le/, 'Sheet updated on'], [/^Généré le (.+) · (\d+) commits analysés$/, 'Generated on $1 · $2 commits analyzed'],
+  [/^Généré le/, 'Generated on'], [/commits analysés/, 'commits analyzed'],
+  [/^Aperçu · /, 'Preview · '], [/\(maquette, aucun fichier écrit\)/, '(mock-up, no file written)'],
+  [/^Prompt de /, 'Prompt from '], [/prompts importés$/, 'prompts imported'], [/\(extrait fictif\)/, '(sample excerpt)']
+];
+const tr = (src) => {
+  const core = src.replace(/\s+/g, ' ').trim();
+  if (!core) return src;
+  let out = Object.prototype.hasOwnProperty.call(EN, core) ? EN[core] : null;
+  if (out === null) {
+    if (core.length >= 90) return src;
+    out = RULES.reduce((s, r) => s.replace(r[0], r[1]), core);
+    if (out === core) return src;
+  }
+  return src.match(/^\s*/)[0] + out + src.match(/\s*$/)[0];
+};
+const ATTRS = ['aria-label', 'placeholder', 'title'];
+/* Contenu appartenant à l’utilisateur : jamais traduit. */
+const OWN = 'script, style, input, textarea, pre, [data-no-i18n]';
+const controller = () => {
+  if (window.__barthI18n) return window.__barthI18n;
+  const read = () => { try { return localStorage.getItem('barthelemy.lang') || 'fr'; } catch (e) { return 'fr'; } };
+  let lang = read();
+  const swap = (store, key, current, write) => {
+    const m = store[key];
+    if (lang === 'en') {
+      if (m && m.en === current) return;
+      const en = tr(current);
+      if (en !== current) { store[key] = { fr: current, en }; write(en); }
+    } else if (m && m.en === current) { write(m.fr); delete store[key]; }
+  };
+  const text = (n) => { const p = n.parentElement; if (!p || p.closest(OWN)) return; n.__i = n.__i || {}; swap(n.__i, 'v', n.nodeValue, (v) => { n.nodeValue = v; }); };
+  const attrs = (el) => ATTRS.forEach((a) => { if (el.hasAttribute(a)) { el.__i = el.__i || {}; swap(el.__i, a, el.getAttribute(a), (v) => el.setAttribute(a, v)); } });
+  const walk = (node) => {
+    if (node.nodeType === 3) return text(node);
+    if (node.nodeType !== 1) return;
+    attrs(node);
+    node.childNodes.forEach(walk);
+  };
+  const apply = () => { document.documentElement.lang = lang; walk(document.body); };
+  new MutationObserver((list) => {
+    if (lang !== 'en') return;
+    list.forEach((m) => { if (m.type === 'childList') m.addedNodes.forEach(walk); else if (m.type === 'characterData') text(m.target); else attrs(m.target); });
+  }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  window.__barthI18n = {
+    get: () => lang,
+    set: (next) => { lang = next; try { localStorage.setItem('barthelemy.lang', next); } catch (e) {} apply(); },
+    apply
+  };
+  return window.__barthI18n;
+};
+class Component extends DCLogic {
+componentDidMount() { controller().apply(); this.t = setTimeout(() => controller().apply(), 300); }
+componentDidUpdate() { controller().apply(); }
+componentWillUnmount() { clearTimeout(this.t); }
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

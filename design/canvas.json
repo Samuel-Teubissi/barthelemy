@@ -1,0 +1,1425 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "A2-Sceau.dc.html": {
+   "h": 760,
+   "title": "Logo A2 · Le Sceau",
+   "w": 1280,
+   "x": 0,
+   "y": 1160
+  },
+  "A3-Curseur.dc.html": {
+   "h": 760,
+   "title": "Logo A3 · Le Curseur",
+   "w": 1280,
+   "x": 1360,
+   "y": 1160
+  },
+  "A4-Horaire.dc.html": {
+   "h": 760,
+   "title": "Logo A4 · Le B horaire",
+   "w": 1280,
+   "x": 2720,
+   "y": 1160
+  },
+  "AgentBadge.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Badge d’agent",
+   "w": 160,
+   "x": 6100,
+   "y": 3630
+  },
+  "AppHeader.dc.html": {
+   "h": 56,
+   "page": "comp",
+   "title": "Maître · En-tête de l’application",
+   "w": 1280,
+   "x": 5120,
+   "y": 4110
+  },
+  "Breadcrumb.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Fil d’Ariane",
+   "w": 360,
+   "x": 6480,
+   "y": 4110
+  },
+  "Button.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Bouton",
+   "w": 240,
+   "x": 240,
+   "y": 3630
+  },
+  "Cadran.dc.html": {
+   "h": 760,
+   "title": "Logo C · Le Cadran",
+   "w": 1280,
+   "x": 2720,
+   "y": 0
+  },
+  "Cell.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Case de contribution",
+   "w": 40,
+   "x": 2140,
+   "y": 4110
+  },
+  "Checkbox.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Case à cocher",
+   "w": 260,
+   "x": 1320,
+   "y": 3630
+  },
+  "Comp-1-Actions.dc.html": {
+   "h": 2220,
+   "page": "comp",
+   "title": "Composants · Actions et saisie",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "Comp-2-Surfaces.dc.html": {
+   "h": 2420,
+   "page": "comp",
+   "title": "Composants · Surfaces et retours",
+   "w": 1280,
+   "x": 1360,
+   "y": 0
+  },
+  "Comp-3-Identite.dc.html": {
+   "h": 1500,
+   "page": "comp",
+   "title": "Composants · Identité et états",
+   "w": 1280,
+   "x": 2720,
+   "y": 0
+  },
+  "Comp-4-Donnees.dc.html": {
+   "h": 3150,
+   "page": "comp",
+   "title": "Composants · Données",
+   "w": 1280,
+   "x": 4080,
+   "y": 0
+  },
+  "Comp-5-Graphe.dc.html": {
+   "h": 1640,
+   "page": "comp",
+   "title": "Composants · Graphe",
+   "w": 1280,
+   "x": 5440,
+   "y": 0
+  },
+  "Comp-6-Navigation.dc.html": {
+   "h": 900,
+   "page": "comp",
+   "title": "Composants · Navigation",
+   "w": 1280,
+   "x": 6800,
+   "y": 0
+  },
+  "ContextBlock.dc.html": {
+   "h": 300,
+   "page": "comp",
+   "title": "Maître · Bloc Contexte du projet",
+   "w": 560,
+   "x": 800,
+   "y": 4110
+  },
+  "D-Blocs.dc.html": {
+   "h": 760,
+   "title": "Logo D · Les deux blocs",
+   "w": 1280,
+   "x": 0,
+   "y": 2320
+  },
+  "DA-Couleurs.dc.html": {
+   "h": 2320,
+   "page": "da",
+   "title": "DA · Couleurs sémantiques",
+   "w": 1280,
+   "x": 1360,
+   "y": 0
+  },
+  "DA-Fondations.dc.html": {
+   "h": 1220,
+   "page": "da",
+   "title": "DA · Fondations",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "DA-Projets.dc.html": {
+   "h": 1280,
+   "page": "da",
+   "title": "DA · Projets et graphe",
+   "w": 1280,
+   "x": 2720,
+   "y": 0
+  },
+  "DA-Rythme.dc.html": {
+   "h": 2880,
+   "page": "da",
+   "title": "DA · Typographie et rythme",
+   "w": 1280,
+   "x": 4080,
+   "y": 0
+  },
+  "DayBand.dc.html": {
+   "h": 56,
+   "page": "comp",
+   "title": "Maître · Bandeau de 24 heures",
+   "w": 600,
+   "x": 3460,
+   "y": 4110
+  },
+  "DayTooltip.dc.html": {
+   "h": 160,
+   "page": "comp",
+   "title": "Maître · Info-bulle d’un jour",
+   "w": 340,
+   "x": 3040,
+   "y": 4110
+  },
+  "EmptyState.dc.html": {
+   "h": 280,
+   "page": "comp",
+   "title": "Maître · État vide",
+   "w": 520,
+   "x": 5100,
+   "y": 3630
+  },
+  "GenIndicator.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Indicateur de génération",
+   "w": 300,
+   "x": 6640,
+   "y": 3630
+  },
+  "HourGrid.dc.html": {
+   "h": 140,
+   "page": "comp",
+   "title": "Maître · Grille 7 jours × 24 heures",
+   "w": 520,
+   "x": 4140,
+   "y": 4110
+  },
+  "Icon.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Icône",
+   "w": 40,
+   "x": 0,
+   "y": 3630
+  },
+  "Legend.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Légende du graphe",
+   "w": 700,
+   "x": 2260,
+   "y": 4110
+  },
+  "Loader.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Indicateur de chargement",
+   "w": 40,
+   "x": 120,
+   "y": 3630
+  },
+  "Logo-Retenu.dc.html": {
+   "h": 760,
+   "title": "Logo retenu · Le Bloc",
+   "w": 1280,
+   "x": 1360,
+   "y": 2320
+  },
+  "Main.dc.html": {
+   "h": 760,
+   "title": "Logo A · Le Registre",
+   "w": 1280,
+   "x": 0,
+   "y": 0
+  },
+  "Menu.dc.html": {
+   "h": 200,
+   "page": "comp",
+   "title": "Maître · Menu déroulant",
+   "w": 240,
+   "x": 3220,
+   "y": 3630
+  },
+  "Modal.dc.html": {
+   "h": 320,
+   "page": "comp",
+   "title": "Maître · Fenêtre modale",
+   "w": 600,
+   "x": 3540,
+   "y": 3630
+  },
+  "Nav.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Navigation principale",
+   "w": 300,
+   "x": 4740,
+   "y": 4110
+  },
+  "ProjectCard.dc.html": {
+   "h": 232,
+   "page": "comp",
+   "title": "Maître · Carte projet",
+   "w": 380,
+   "x": 7380,
+   "y": 3630
+  },
+  "ProjectChip.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Puce de projet",
+   "w": 200,
+   "x": 5820,
+   "y": 3630
+  },
+  "ProjectDot.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Pastille de projet",
+   "w": 40,
+   "x": 5700,
+   "y": 3630
+  },
+  "PromptRow.dc.html": {
+   "h": 96,
+   "page": "comp",
+   "title": "Maître · Ligne d’historique de prompt",
+   "w": 720,
+   "x": 0,
+   "y": 4110
+  },
+  "SearchField.dc.html": {
+   "h": 64,
+   "page": "comp",
+   "title": "Maître · Champ de recherche",
+   "w": 320,
+   "x": 560,
+   "y": 3630
+  },
+  "Segmented.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Contrôle segmenté",
+   "w": 200,
+   "x": 2040,
+   "y": 3630
+  },
+  "Select.dc.html": {
+   "h": 64,
+   "page": "comp",
+   "title": "Maître · Liste déroulante",
+   "w": 280,
+   "x": 960,
+   "y": 3630
+  },
+  "Skeleton.dc.html": {
+   "h": 160,
+   "page": "comp",
+   "title": "Maître · Squelette de chargement",
+   "w": 360,
+   "x": 4660,
+   "y": 3630
+  },
+  "StatTile.dc.html": {
+   "h": 132,
+   "page": "comp",
+   "title": "Maître · Tuile de statistique",
+   "w": 280,
+   "x": 7020,
+   "y": 3630
+  },
+  "StateBlock.dc.html": {
+   "h": 300,
+   "page": "comp",
+   "title": "Maître · Bloc État d’avancement",
+   "w": 620,
+   "x": 1440,
+   "y": 4110
+  },
+  "StatusBadge.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Badge d’état",
+   "w": 220,
+   "x": 6340,
+   "y": 3630
+  },
+  "Switch.dc.html": {
+   "h": 40,
+   "page": "comp",
+   "title": "Maître · Interrupteur",
+   "w": 300,
+   "x": 1660,
+   "y": 3630
+  },
+  "Tabs.dc.html": {
+   "h": 48,
+   "page": "comp",
+   "title": "Maître · Onglets",
+   "w": 460,
+   "x": 2320,
+   "y": 3630
+  },
+  "Toast.dc.html": {
+   "h": 90,
+   "page": "comp",
+   "title": "Maître · Notification temporaire",
+   "w": 360,
+   "x": 4220,
+   "y": 3630
+  },
+  "Tooltip.dc.html": {
+   "h": 100,
+   "page": "comp",
+   "title": "Maître · Info-bulle",
+   "w": 280,
+   "x": 2860,
+   "y": 3630
+  },
+  "Veilleur.dc.html": {
+   "h": 760,
+   "title": "Logo B · Le Veilleur",
+   "w": 1280,
+   "x": 1360,
+   "y": 0
+  },
+  "E-Araignee.dc.html": {
+   "x": 0,
+   "y": 3480,
+   "w": 1280,
+   "h": 1040,
+   "title": "Logo E · L’araignée de cases"
+  },
+  "F-Nom.dc.html": {
+   "x": 1360,
+   "y": 3480,
+   "w": 1280,
+   "h": 1120,
+   "title": "Logo E · Écriture du nom"
+  },
+  "G-Polices.dc.html": {
+   "x": 2720,
+   "y": 3480,
+   "w": 1280,
+   "h": 1200,
+   "title": "Logo E · Polices"
+  },
+  "Tableau-de-bord.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1360,
+   "title": "Tableau de bord · sombre",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Logo.dc.html": {
+   "x": 0,
+   "y": 4570,
+   "w": 420,
+   "h": 56,
+   "title": "Maître · Logo",
+   "page": "comp"
+  },
+  "YearGraph.dc.html": {
+   "x": 500,
+   "y": 4570,
+   "w": 1100,
+   "h": 180,
+   "title": "Maître · Graphe annuel",
+   "page": "comp"
+  },
+  "Fiche-projet.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 2200,
+   "title": "Fiche projet · sombre",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Jour-ouvert.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Détail d’un jour · sombre",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Export-ouvert.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Export · sombre",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PanneauJour.dc.html": {
+   "x": 0,
+   "y": 4870,
+   "w": 1280,
+   "h": 900,
+   "title": "PanneauJour",
+   "page": "comp"
+  },
+  "ExportModal.dc.html": {
+   "x": 1360,
+   "y": 4870,
+   "w": 1280,
+   "h": 900,
+   "title": "ExportModal",
+   "page": "comp"
+  },
+  "Reglages.dc.html": {
+   "x": 5440,
+   "y": 0,
+   "w": 1280,
+   "h": 1300,
+   "title": "Réglages · sombre",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Premier-lancement.dc.html": {
+   "x": 0,
+   "y": 2600,
+   "w": 1280,
+   "h": 800,
+   "title": "Premier lancement · 1 Hooks",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Lancement-2.dc.html": {
+   "x": 1360,
+   "y": 2600,
+   "w": 1280,
+   "h": 800,
+   "title": "Premier lancement · 2 Historique",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Lancement-3.dc.html": {
+   "x": 2720,
+   "y": 2600,
+   "w": 1280,
+   "h": 800,
+   "title": "Premier lancement · 3 Brain",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Lancement-4.dc.html": {
+   "x": 4080,
+   "y": 2600,
+   "w": 1280,
+   "h": 800,
+   "title": "Premier lancement · 4 CLI",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TextField.dc.html": {
+   "x": 0,
+   "y": 5890,
+   "w": 420,
+   "h": 100,
+   "title": "TextField",
+   "page": "comp"
+  },
+  "ProgressCells.dc.html": {
+   "x": 540,
+   "y": 5890,
+   "w": 480,
+   "h": 40,
+   "title": "ProgressCells",
+   "page": "comp"
+  },
+  "Stepper.dc.html": {
+   "x": 1140,
+   "y": 5890,
+   "w": 640,
+   "h": 48,
+   "title": "Stepper",
+   "page": "comp"
+  },
+  "ProjectSetting.dc.html": {
+   "x": 1900,
+   "y": 5890,
+   "w": 1100,
+   "h": 80,
+   "title": "ProjectSetting",
+   "page": "comp"
+  },
+  "Fiche-barthelemy.dc.html": {
+   "x": 6800,
+   "y": 0,
+   "w": 1280,
+   "h": 2200,
+   "title": "Fiche projet · barthelemy",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ColorPicker.dc.html": {
+   "x": 0,
+   "y": 6110,
+   "w": 320,
+   "h": 300,
+   "title": "ColorPicker",
+   "page": "comp"
+  },
+  "Generation-en-cours.dc.html": {
+   "x": 0,
+   "y": 3800,
+   "w": 1280,
+   "h": 900,
+   "title": "Génération · en cours",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Generation-resultat.dc.html": {
+   "x": 1360,
+   "y": 3800,
+   "w": 1280,
+   "h": 900,
+   "title": "Génération · résultat",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Generation-sans-CLI.dc.html": {
+   "x": 2720,
+   "y": 3800,
+   "w": 1280,
+   "h": 900,
+   "title": "Génération · CLI non connecté",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Prompt-ouvert.dc.html": {
+   "x": 4080,
+   "y": 3800,
+   "w": 1280,
+   "h": 900,
+   "title": "Prompt complet",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "GenerationModal.dc.html": {
+   "x": 0,
+   "y": 6530,
+   "w": 1280,
+   "h": 900,
+   "title": "GenerationModal",
+   "page": "comp"
+  },
+  "PromptModal.dc.html": {
+   "x": 1340,
+   "y": 6530,
+   "w": 1280,
+   "h": 900,
+   "title": "PromptModal",
+   "page": "comp"
+  },
+  "Etat-tableau-vide.dc.html": {
+   "x": 0,
+   "y": 5000,
+   "w": 1280,
+   "h": 900,
+   "title": "Tableau · vide",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-tableau-chargement.dc.html": {
+   "x": 1360,
+   "y": 5000,
+   "w": 1280,
+   "h": 1100,
+   "title": "Tableau · chargement",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-tableau-serveur.dc.html": {
+   "x": 2720,
+   "y": 5000,
+   "w": 1280,
+   "h": 900,
+   "title": "Tableau · serveur injoignable",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-tableau-import.dc.html": {
+   "x": 4080,
+   "y": 5000,
+   "w": 1280,
+   "h": 1440,
+   "title": "Tableau · import échoué",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-tableau-brain.dc.html": {
+   "x": 5440,
+   "y": 5000,
+   "w": 1280,
+   "h": 1440,
+   "title": "Tableau · brain introuvable",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-fiche-vide.dc.html": {
+   "x": 0,
+   "y": 6800,
+   "w": 1280,
+   "h": 900,
+   "title": "Fiche · vide",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-fiche-chargement.dc.html": {
+   "x": 1360,
+   "y": 6800,
+   "w": 1280,
+   "h": 1200,
+   "title": "Fiche · chargement",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-fiche-serveur.dc.html": {
+   "x": 2720,
+   "y": 6800,
+   "w": 1280,
+   "h": 900,
+   "title": "Fiche · serveur injoignable",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-fiche-import.dc.html": {
+   "x": 4080,
+   "y": 6800,
+   "w": 1280,
+   "h": 2280,
+   "title": "Fiche · import échoué",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-fiche-brain.dc.html": {
+   "x": 5440,
+   "y": 6800,
+   "w": 1280,
+   "h": 2200,
+   "title": "Fiche · brain introuvable",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-fiche-sans-brain.dc.html": {
+   "x": 6800,
+   "y": 6800,
+   "w": 1280,
+   "h": 2200,
+   "title": "Fiche · sans fiche brain",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Tableau-de-bord-clair.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1360,
+   "title": "Tableau de bord · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Fiche-projet-clair.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 2200,
+   "title": "Fiche projet · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Jour-ouvert-clair.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Détail d’un jour · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Export-ouvert-clair.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 900,
+   "title": "Export · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Reglages-clair.dc.html": {
+   "x": 5440,
+   "y": 0,
+   "w": 1280,
+   "h": 1300,
+   "title": "Réglages · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Premier-lancement-clair.dc.html": {
+   "x": 0,
+   "y": 2600,
+   "w": 1280,
+   "h": 800,
+   "title": "Premier lancement · 1 Hooks · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Lancement-2-clair.dc.html": {
+   "x": 1360,
+   "y": 2600,
+   "w": 1280,
+   "h": 800,
+   "title": "Premier lancement · 2 Historique · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Lancement-3-clair.dc.html": {
+   "x": 2720,
+   "y": 2600,
+   "w": 1280,
+   "h": 800,
+   "title": "Premier lancement · 3 Brain · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Lancement-4-clair.dc.html": {
+   "x": 4080,
+   "y": 2600,
+   "w": 1280,
+   "h": 800,
+   "title": "Premier lancement · 4 CLI · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Fiche-barthelemy-clair.dc.html": {
+   "x": 6800,
+   "y": 0,
+   "w": 1280,
+   "h": 2200,
+   "title": "Fiche projet · barthelemy · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Generation-en-cours-clair.dc.html": {
+   "x": 0,
+   "y": 3800,
+   "w": 1280,
+   "h": 900,
+   "title": "Génération · en cours · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Generation-resultat-clair.dc.html": {
+   "x": 1360,
+   "y": 3800,
+   "w": 1280,
+   "h": 900,
+   "title": "Génération · résultat · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Generation-sans-CLI-clair.dc.html": {
+   "x": 2720,
+   "y": 3800,
+   "w": 1280,
+   "h": 900,
+   "title": "Génération · CLI non connecté · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Prompt-ouvert-clair.dc.html": {
+   "x": 4080,
+   "y": 3800,
+   "w": 1280,
+   "h": 900,
+   "title": "Prompt complet · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-tableau-vide-clair.dc.html": {
+   "x": 0,
+   "y": 5000,
+   "w": 1280,
+   "h": 900,
+   "title": "Tableau · vide · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-tableau-chargement-clair.dc.html": {
+   "x": 1360,
+   "y": 5000,
+   "w": 1280,
+   "h": 1100,
+   "title": "Tableau · chargement · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-tableau-serveur-clair.dc.html": {
+   "x": 2720,
+   "y": 5000,
+   "w": 1280,
+   "h": 900,
+   "title": "Tableau · serveur injoignable · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-tableau-import-clair.dc.html": {
+   "x": 4080,
+   "y": 5000,
+   "w": 1280,
+   "h": 1440,
+   "title": "Tableau · import échoué · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-tableau-brain-clair.dc.html": {
+   "x": 5440,
+   "y": 5000,
+   "w": 1280,
+   "h": 1440,
+   "title": "Tableau · brain introuvable · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-fiche-vide-clair.dc.html": {
+   "x": 0,
+   "y": 6800,
+   "w": 1280,
+   "h": 900,
+   "title": "Fiche · vide · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-fiche-chargement-clair.dc.html": {
+   "x": 1360,
+   "y": 6800,
+   "w": 1280,
+   "h": 1200,
+   "title": "Fiche · chargement · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-fiche-serveur-clair.dc.html": {
+   "x": 2720,
+   "y": 6800,
+   "w": 1280,
+   "h": 900,
+   "title": "Fiche · serveur injoignable · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-fiche-import-clair.dc.html": {
+   "x": 4080,
+   "y": 6800,
+   "w": 1280,
+   "h": 2280,
+   "title": "Fiche · import échoué · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-fiche-brain-clair.dc.html": {
+   "x": 5440,
+   "y": 6800,
+   "w": 1280,
+   "h": 2200,
+   "title": "Fiche · brain introuvable · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Etat-fiche-sans-brain-clair.dc.html": {
+   "x": 6800,
+   "y": 6800,
+   "w": 1280,
+   "h": 2200,
+   "title": "Fiche · sans fiche brain · clair",
+   "page": "clair",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Icone.dc.html": {
+   "x": 0,
+   "y": 9300,
+   "w": 1280,
+   "h": 900,
+   "title": "Icône de l’application",
+   "page": "ecrans",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-18T00:30:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas",
+  "page": "ecrans"
+ },
+ "notes": {
+  "etape1": {
+   "kind": "title1",
+   "maxW": 4000,
+   "text": "Étape 1 — Trois directions de logo",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "etape1b": {
+   "kind": "title1",
+   "maxW": 4000,
+   "text": "Pistes A, retravaillées — police IBM Plex Mono",
+   "w": 240,
+   "x": 0,
+   "y": 900
+  },
+  "etape1c": {
+   "kind": "title1",
+   "maxW": 2640,
+   "text": "Ta proposition",
+   "w": 240,
+   "x": 0,
+   "y": 2060
+  },
+  "etape2": {
+   "kind": "title1",
+   "maxW": 5360,
+   "page": "da",
+   "text": "Étape 2 — Direction artistique (tokens.css)",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "etape3": {
+   "kind": "title1",
+   "maxW": 8000,
+   "page": "comp",
+   "text": "Étape 3 — Composants (components.css)",
+   "w": 240,
+   "x": 0,
+   "y": -260
+  },
+  "maitres": {
+   "kind": "title1",
+   "maxW": 8000,
+   "page": "comp",
+   "text": "Composants maîtres — la source unique : modifier ici modifie toutes les instances",
+   "w": 240,
+   "x": 0,
+   "y": 3370
+  },
+  "etape1d": {
+   "kind": "title1",
+   "maxW": 2640,
+   "text": "Nouvelle proposition : l’araignée",
+   "w": 240,
+   "x": 0,
+   "y": 3220
+  },
+  "etape4": {
+   "x": 0,
+   "y": -260,
+   "text": "Étape 4 — Tableau de bord, thème sombre",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "ecrans"
+  },
+  "etape5": {
+   "x": 1360,
+   "y": -260,
+   "text": "Étape 5 — Fiche projet",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "ecrans"
+  },
+  "etape5b": {
+   "x": 2720,
+   "y": -260,
+   "text": "Étape 5 — Détail d’un jour et export",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "ecrans"
+  },
+  "etape5c": {
+   "x": 5440,
+   "y": -260,
+   "text": "Étape 5 — Réglages",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "ecrans"
+  },
+  "etape5d": {
+   "x": 0,
+   "y": 2340,
+   "text": "Étape 5 — Premier lancement",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "ecrans"
+  },
+  "barth": {
+   "x": 6800,
+   "y": -260,
+   "text": "Fiche projet — barthelemy",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "ecrans"
+  },
+  "gen": {
+   "x": 0,
+   "y": 3540,
+   "text": "Étape 5 — Génération d’état",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "ecrans"
+  },
+  "prompt": {
+   "x": 4080,
+   "y": 3540,
+   "text": "Étape 5 — Prompt complet",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "ecrans"
+  },
+  "etats-t": {
+   "x": 0,
+   "y": 4740,
+   "text": "États — Tableau de bord",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "ecrans"
+  },
+  "etats-f": {
+   "x": 0,
+   "y": 6540,
+   "text": "États — Fiche projet",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "ecrans"
+  },
+  "etape4-clair": {
+   "x": 0,
+   "y": -260,
+   "text": "Étape 4 — Tableau de bord, thème clair",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "clair"
+  },
+  "etape5-clair": {
+   "x": 1360,
+   "y": -260,
+   "text": "Étape 5 — Fiche projet",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "clair"
+  },
+  "etape5b-clair": {
+   "x": 2720,
+   "y": -260,
+   "text": "Étape 5 — Détail d’un jour et export",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "clair"
+  },
+  "etape5c-clair": {
+   "x": 5440,
+   "y": -260,
+   "text": "Étape 5 — Réglages",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "clair"
+  },
+  "etape5d-clair": {
+   "x": 0,
+   "y": 2340,
+   "text": "Étape 5 — Premier lancement",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "clair"
+  },
+  "barth-clair": {
+   "x": 6800,
+   "y": -260,
+   "text": "Fiche projet — barthelemy",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "clair"
+  },
+  "gen-clair": {
+   "x": 0,
+   "y": 3540,
+   "text": "Étape 5 — Génération d’état",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "clair"
+  },
+  "prompt-clair": {
+   "x": 4080,
+   "y": 3540,
+   "text": "Étape 5 — Prompt complet",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "clair"
+  },
+  "etats-t-clair": {
+   "x": 0,
+   "y": 4740,
+   "text": "États — Tableau de bord",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "clair"
+  },
+  "etats-f-clair": {
+   "x": 0,
+   "y": 6540,
+   "text": "États — Fiche projet",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "clair"
+  },
+  "icone": {
+   "x": 0,
+   "y": 9040,
+   "text": "Icône de l’application",
+   "kind": "title1",
+   "maxW": 1280,
+   "w": 240,
+   "page": "ecrans"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Veilleur.dc.html",
+  "Cadran.dc.html",
+  "A2-Sceau.dc.html",
+  "A3-Curseur.dc.html",
+  "A4-Horaire.dc.html",
+  "D-Blocs.dc.html",
+  "Logo-Retenu.dc.html",
+  "E-Araignee.dc.html",
+  "F-Nom.dc.html",
+  "G-Polices.dc.html",
+  "DA-Fondations.dc.html",
+  "DA-Couleurs.dc.html",
+  "DA-Projets.dc.html",
+  "DA-Rythme.dc.html",
+  "Comp-1-Actions.dc.html",
+  "Comp-2-Surfaces.dc.html",
+  "Comp-3-Identite.dc.html",
+  "Comp-4-Donnees.dc.html",
+  "Comp-5-Graphe.dc.html",
+  "Comp-6-Navigation.dc.html",
+  "Icon.dc.html",
+  "Loader.dc.html",
+  "Button.dc.html",
+  "SearchField.dc.html",
+  "Select.dc.html",
+  "Checkbox.dc.html",
+  "Switch.dc.html",
+  "Segmented.dc.html",
+  "Tabs.dc.html",
+  "Tooltip.dc.html",
+  "Menu.dc.html",
+  "Modal.dc.html",
+  "Toast.dc.html",
+  "Skeleton.dc.html",
+  "EmptyState.dc.html",
+  "ProjectDot.dc.html",
+  "ProjectChip.dc.html",
+  "AgentBadge.dc.html",
+  "StatusBadge.dc.html",
+  "GenIndicator.dc.html",
+  "StatTile.dc.html",
+  "ProjectCard.dc.html",
+  "PromptRow.dc.html",
+  "ContextBlock.dc.html",
+  "StateBlock.dc.html",
+  "Cell.dc.html",
+  "Legend.dc.html",
+  "DayTooltip.dc.html",
+  "DayBand.dc.html",
+  "HourGrid.dc.html",
+  "Nav.dc.html",
+  "AppHeader.dc.html",
+  "Breadcrumb.dc.html",
+  "Tableau-de-bord.dc.html",
+  "Logo.dc.html",
+  "YearGraph.dc.html",
+  "Fiche-projet.dc.html",
+  "Jour-ouvert.dc.html",
+  "Export-ouvert.dc.html",
+  "PanneauJour.dc.html",
+  "ExportModal.dc.html",
+  "Reglages.dc.html",
+  "Premier-lancement.dc.html",
+  "Lancement-2.dc.html",
+  "Lancement-3.dc.html",
+  "Lancement-4.dc.html",
+  "TextField.dc.html",
+  "ProgressCells.dc.html",
+  "Stepper.dc.html",
+  "ProjectSetting.dc.html",
+  "Fiche-barthelemy.dc.html",
+  "ColorPicker.dc.html",
+  "Generation-en-cours.dc.html",
+  "Generation-resultat.dc.html",
+  "Generation-sans-CLI.dc.html",
+  "Prompt-ouvert.dc.html",
+  "GenerationModal.dc.html",
+  "PromptModal.dc.html",
+  "Etat-tableau-vide.dc.html",
+  "Etat-tableau-chargement.dc.html",
+  "Etat-tableau-serveur.dc.html",
+  "Etat-tableau-import.dc.html",
+  "Etat-tableau-brain.dc.html",
+  "Etat-fiche-vide.dc.html",
+  "Etat-fiche-chargement.dc.html",
+  "Etat-fiche-serveur.dc.html",
+  "Etat-fiche-import.dc.html",
+  "Etat-fiche-brain.dc.html",
+  "Etat-fiche-sans-brain.dc.html",
+  "Tableau-de-bord-clair.dc.html",
+  "Fiche-projet-clair.dc.html",
+  "Jour-ouvert-clair.dc.html",
+  "Export-ouvert-clair.dc.html",
+  "Reglages-clair.dc.html",
+  "Premier-lancement-clair.dc.html",
+  "Lancement-2-clair.dc.html",
+  "Lancement-3-clair.dc.html",
+  "Lancement-4-clair.dc.html",
+  "Fiche-barthelemy-clair.dc.html",
+  "Generation-en-cours-clair.dc.html",
+  "Generation-resultat-clair.dc.html",
+  "Generation-sans-CLI-clair.dc.html",
+  "Prompt-ouvert-clair.dc.html",
+  "Etat-tableau-vide-clair.dc.html",
+  "Etat-tableau-chargement-clair.dc.html",
+  "Etat-tableau-serveur-clair.dc.html",
+  "Etat-tableau-import-clair.dc.html",
+  "Etat-tableau-brain-clair.dc.html",
+  "Etat-fiche-vide-clair.dc.html",
+  "Etat-fiche-chargement-clair.dc.html",
+  "Etat-fiche-serveur-clair.dc.html",
+  "Etat-fiche-import-clair.dc.html",
+  "Etat-fiche-brain-clair.dc.html",
+  "Etat-fiche-sans-brain-clair.dc.html",
+  "Icone.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "logo",
+   "name": "Étape 1 · Logo"
+  },
+  {
+   "id": "da",
+   "name": "Étape 2 · Direction artistique"
+  },
+  {
+   "id": "comp",
+   "name": "Étape 3 · Composants"
+  },
+  {
+   "id": "ecrans",
+   "name": "Écrans · thème sombre"
+  },
+  {
+   "id": "clair",
+   "name": "Écrans · thème clair"
+  }
+ ],
+ "title": "Barthélemy — Design system"
+}

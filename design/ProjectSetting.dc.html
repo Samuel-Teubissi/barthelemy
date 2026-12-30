@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Réglage d’un projet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{ cls }}" data-project style="--project-hue: {{ hv }}">
+<span class="dot" aria-hidden="true"></span>
+<div class="pset__id"><label class="field field--sm"><input type="text" defaultValue="{{ name }}" aria-label="Nom du projet"></label><span class="panel__source">{{ path }}</span></div>
+<div class="pset__colors"><div class="pset__hues" role="radiogroup" aria-label="Couleur du projet"><sc-for list="{{ hues }}" as="h" hint-placeholder-count="10"><button type="button" role="radio" aria-checked="{{ h.on }}" aria-label="{{ h.label }}" title="{{ h.label }}" class="{{ h.cls }}" data-project style="--project-hue: {{ h.hv }}" onClick="{{ h.pick }}"></button></sc-for><button type="button" role="radio" aria-checked="{{ isCustom }}" aria-haspopup="dialog" aria-label="Couleur personnalisée" title="Couleur personnalisée" class="{{ customCls }}" data-project style="--project-hue: {{ hv }}" onClick="{{ openPicker }}"></button></div>
+<sc-if value="{{ picking }}" hint-placeholder-val="{{ false }}"><dc-import name="ColorPicker" project="{{ name }}" hue="{{ startHue }}" on-apply="{{ applyHue }}" on-close="{{ closePicker }}" hint-size="320px,300px"></dc-import></sc-if></div>
+<dc-import name="Switch" label="Suivi" on="{{ tracked }}" on-toggle="{{ toggle }}" hint-size="160px,24px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"project": {"editor": "text", "default": "atelier-api"}, "hue": {"editor": "int", "default": 6, "min": 1, "max": 10}, "path": {"editor": "text", "default": "D:\\dev\\atelier-api"}, "tracked": {"editor": "boolean", "default": true}, "$preview": {"width": 1100, "height": 64}}'>
+class Component extends DCLogic {
+state = {};
+renderVals() {
+const p = this.props, names = ['Corail', 'Orange', 'Ambre', 'Turquoise', 'Azur', 'Bleu', 'Indigo', 'Violet', 'Orchidée', 'Framboise'];
+const hue = this.state.hue ?? Number(p.hue ?? 6), tracked = this.state.tracked ?? p.tracked ?? true;
+const custom = this.state.custom, isCustom = custom !== undefined && custom !== null, name = p.project ?? 'atelier-api';
+const tell = (t, x) => { if (this.props.onNotify) this.props.onNotify('success', t, x); };
+const H = [18, 42, 68, 200, 222, 245, 268, 292, 318, 342];
+return { name, path: p.path ?? 'D:\\dev\\atelier-api', tracked: p.tracked ?? true, toggle: (v) => { this.setState({ tracked: v }); tell(v ? 'Projet suivi' : 'Projet exclu', name); },
+  cls: 'pset' + (tracked ? '' : ' is-excluded'), hv: isCustom ? String(custom) : 'var(--hue-project-' + hue + ')',
+  isCustom, customCls: 'pset__hue pset__hue--custom' + (isCustom ? ' is-selected' : ''), picking: !!this.state.picking, startHue: isCustom ? custom : H[hue - 1],
+  openPicker: () => this.setState((st) => ({ picking: !st.picking })), closePicker: () => this.setState({ picking: false }),
+  applyHue: (h) => { this.setState({ custom: h, picking: false }); tell('Couleur enregistrée', name); },
+  hues: names.map((n, i) => { const on = !isCustom && hue === i + 1; return { label: n, on, cls: 'pset__hue' + (on ? ' is-selected' : ''), hv: 'var(--hue-project-' + (i + 1) + ')', pick: () => { this.setState({ hue: i + 1, custom: null, picking: false }); tell('Couleur enregistrée', name + ' · ' + n); } }; }) };
+}
+}
+</script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{ cls }}" data-project style="--project-hue: {{ hv }}">
+<span class="dot" aria-hidden="true"></span>
+<div class="pset__id"><label class="field field--sm"><input type="text" defaultValue="{{ name }}" aria-label="Nom du projet"></label><span class="panel__source">{{ path }}</span></div>
+<div class="pset__colors"><div class="pset__hues" role="radiogroup" aria-label="Couleur du projet"><sc-for list="{{ hues }}" as="h" hint-placeholder-count="10"><button type="button" role="radio" aria-checked="{{ h.on }}" aria-label="{{ h.label }}" title="{{ h.label }}" class="{{ h.cls }}" data-project style="--project-hue: {{ h.hv }}" onClick="{{ h.pick }}"></button></sc-for><button type="button" role="radio" aria-checked="{{ isCustom }}" aria-haspopup="dialog" aria-label="Couleur personnalisée" title="Couleur personnalisée" class="{{ customCls }}" data-project style="--project-hue: {{ hv }}" onClick="{{ openPicker }}"></button></div>
+<sc-if value="{{ picking }}" hint-placeholder-val="{{ false }}"><dc-import name="ColorPicker" project="{{ name }}" hue="{{ startHue }}" on-apply="{{ applyHue }}" on-close="{{ closePicker }}" hint-size="320px,300px"></dc-import></sc-if></div>
+<dc-import name="Switch" label="Suivi" on="{{ tracked }}" on-toggle="{{ toggle }}" hint-size="160px,24px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"project": {"editor": "text", "default": "atelier-api"}, "hue": {"editor": "int", "default": 6, "min": 1, "max": 10}, "path": {"editor": "text", "default": "D:\\dev\\atelier-api"}, "tracked": {"editor": "boolean", "default": true}, "$preview": {"width": 1100, "height": 64}}'>
+class Component extends DCLogic {
+state = {};
+renderVals() {
+const p = this.props, names = ['Corail', 'Orange', 'Ambre', 'Turquoise', 'Azur', 'Bleu', 'Indigo', 'Violet', 'Orchidée', 'Framboise'];
+const hue = this.state.hue ?? Number(p.hue ?? 6), tracked = this.state.tracked ?? p.tracked ?? true;
+return { name: p.project ?? 'atelier-api', path: p.path ?? 'D:\\dev\\atelier-api', tracked: p.tracked ?? true, toggle: (v) => this.setState({ tracked: v }),
+  cls: 'pset' + (tracked ? '' : ' is-excluded'), hv: 'var(--hue-project-' + hue + ')',
+  hues: names.map((n, i) => ({ label: n, on: hue === i + 1, cls: 'pset__hue' + (hue === i + 1 ? ' is-selected' : ''), hv: 'var(--hue-project-' + (i + 1) + ')', pick: () => this.setState({ hue: i + 1 }) })) };
+}
+}
+</script>
+</body>
+</html>

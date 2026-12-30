@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Notification temporaire</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{ cls }}" role="status">
+<span class="toast__icon"><sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><span class="loader" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></sc-if><sc-if value="{{ hasIcon }}" hint-placeholder-val="{{ true }}"><dc-import name="Icon" icon="{{ icon }}" hint-size="16px,16px"></dc-import></sc-if></span>
+<span class="toast__body"><span class="toast__title">{{ title }}</span><sc-if value="{{ hasText }}" hint-placeholder-val="{{ true }}"><span class="toast__text">{{ text }}</span></sc-if></span>
+<dc-import name="Button" variant="ghost" size="sm" icon-only="{{ true }}" icon="x" label="Fermer la notification" on-press="{{ close }}" hint-size="28px,28px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant": {"editor": "enum", "options": ["success", "warning", "danger", "info", "loading"], "default": "success"}, "title": {"editor": "text", "default": "Export prêt"}, "text": {"editor": "text", "default": "barthelemy-historique.md · 128 prompts"}, "$preview": {"width": 360, "height": 90}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"variant": "success", "title": "Export prêt", "text": "barthelemy-historique.md · 128 prompts"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const v = prop('variant') ?? 'success';
+const I = { success: 'check', warning: 'alert', danger: 'alert', info: 'info', loading: 'info' };
+return { close: () => { if (this.props.onClose) this.props.onClose(); }, cls: 'toast toast--' + (v === 'loading' ? 'info' : v), loading: v === 'loading', hasIcon: v !== 'loading', icon: I[v],
+  title: prop('title') ?? '', text: prop('text') ?? '', hasText: !!prop('text') };
+}
+}
+</script>
+</body>
+</html>

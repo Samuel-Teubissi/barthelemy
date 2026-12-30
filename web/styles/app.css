@@ -1,0 +1,96 @@
+/* Compléments de l'application : polices, coque et quelques états absents de la maquette.
+   Comme components.css, n'utilise que les jetons de tokens.css. */
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("../fonts/ibm-plex-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url("../fonts/ibm-plex-sans-500.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url("../fonts/ibm-plex-sans-600.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("../fonts/ibm-plex-mono-500.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 600; font-display: swap; src: url("../fonts/ibm-plex-mono-600.woff2") format("woff2"); }
+
+body { margin: 0; }
+/* La balise d'un composant ne crée pas de boîte : seul son contenu compte dans la mise en page. */
+[props] { display: contents; }
+
+/* Morceau d'écran redessiné seul, sans effet sur la mise en page. */
+.part { display: contents; }
+.screen.wizard > b-app-header { display: none; }
+
+.select__check.is-hidden { visibility: hidden; }
+.menu__item { text-decoration: none; }
+.search-box { position: relative; width: calc(var(--space-10) * 4 + var(--space-6)); }
+.search-box .select__list { width: 100%; }
+.search-box .menu__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); font-size: var(--text-sm); }
+.search-box .menu__empty { margin: 0; padding: var(--space-2); color: var(--color-text-muted); font-size: var(--text-sm); }
+/* Dans la fenêtre de recherche, la liste suit le champ au lieu de flotter dessous. */
+.search-box--panel { width: 100%; }
+.search-box--panel .select__list { position: static; width: 100%; box-shadow: none; }
+.appbar__search-open { display: none; }
+/* Les boutons du bandeau horaire héritent sinon de la bordure du navigateur. */
+button.band__hour { padding: 0; border: 0; cursor: pointer; }
+button.band__hour:hover { box-shadow: 0 0 0 var(--border-width-1) var(--color-text-muted); }
+button.band__hour:focus-visible { box-shadow: var(--focus-ring); }
+
+/* Bascule de thème en une seule vague continue. La maquette en enchaîne deux (recouvrir, puis
+   découvrir), avec un temps mort entre elles. Ici le nouveau thème apparaît derrière le front
+   de la vague, caché par les cases pleines. Mouvement et dessin : web/lib/theme.js. */
+.wipe.is-pass { display: block; width: 100%; height: 100%; view-transition-name: wipe; pointer-events: none; }
+/* Le changement de couleurs est porté par la vague, pas par les transitions des composants. */
+.is-wiping * { transition: none !important; }
+.is-wiping::view-transition-group(*) { animation: none; }
+.is-wiping::view-transition-image-pair(*) { isolation: auto; }
+.is-wiping::view-transition-old(*), .is-wiping::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+
+/* Historique : toute la ligne ouvre le prompt, sauf le bouton de copie posé au-dessus. */
+.prow--link { position: relative; cursor: pointer; }
+.prow--link .prow__toggle::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-sm); }
+.prow--link .prow__toggle:focus-visible, .prow--link .prow__toggle.is-focus { box-shadow: none; outline: none; }
+.prow--link .prow__toggle:focus-visible::after, .prow--link .prow__toggle.is-focus::after { box-shadow: var(--focus-ring); }
+.prow--link .prow__actions { position: relative; }
+
+/* Pagination, absente de la maquette. */
+.prompts__group + .panel__foot { margin-top: var(--space-4); }
+.pager { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1); }
+.pager__page, .pager__gap { min-width: var(--button-height-sm); height: var(--button-height-sm); display: inline-flex; align-items: center; justify-content: center; color: var(--color-text-muted); font-family: var(--font-mono); font-size: var(--text-sm); }
+.pager__page { padding: 0 var(--space-2); border: var(--border-width-1) solid transparent; border-radius: var(--radius-sm); background: transparent; cursor: pointer; }
+.pager__page:hover { background: var(--color-surface-hover); color: var(--color-text); }
+.pager__page.is-current { border-color: var(--color-border-strong); background: var(--color-surface-hover); color: var(--color-text); font-weight: var(--weight-semibold); }
+.pager__page:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.setting .select-wrap { align-self: flex-start; min-width: calc(var(--space-10) * 2); }
+.stepper { flex-wrap: wrap; }
+/* Un chemin de fichier n’a pas d’espace où couper la ligne. */
+.field-help, .modal__body p, .panel__source, .alert__text, .pfiche__item .mono { overflow-wrap: anywhere; }
+
+/* Fenêtres étroites : la maquette ne décrit que 1280 px. */
+@media (max-width: 1100px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Largeur en dessous de laquelle l'année entière ne tient plus dans la fiche. */
+@media (max-width: 940px) {
+  .mini-graph { justify-content: flex-start; overflow-x: auto; }
+}
+@media (max-width: 760px) {
+  .cards, .duo { grid-template-columns: minmax(0, 1fr); }
+  .appbar { gap: var(--space-3); padding: 0 var(--space-4); }
+  .appbar .logo__word, .appbar__search { display: none; }
+  .appbar__search-open { display: contents; }
+  .nav__link { white-space: nowrap; }
+  .scrim--center { padding: var(--space-6) var(--space-4); }
+  .prompts__tools, .prompts__tools .field-wrap:not(.select-wrap) { max-width: 100%; }
+  .stat__label, .panel__title { flex-wrap: wrap; }
+  .screen__main { padding: var(--space-5) var(--space-4) var(--space-7); }
+  .graph-body { justify-content: flex-start; overflow-x: auto; }
+  .graph-body .yg { --cell-size: var(--space-3); }
+  .screen__tools { justify-content: flex-start; }
+  .pset { grid-template-columns: auto minmax(0, 1fr); }
+  .pset__id { flex-wrap: wrap; }
+  .pset__colors, .pset > b-switch > .switch { grid-column: 2; }
+  .hook { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); }
+  .hook__desc { grid-row: 2; }
+}
+@media (max-width: 360px) {
+  .appbar { gap: var(--space-2); padding: 0 var(--space-3); }
+  .appbar__end { gap: 0; }
+  .nav__link { padding: 0 var(--space-2); }
+}

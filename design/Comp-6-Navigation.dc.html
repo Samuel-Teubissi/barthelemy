@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Composants · Navigation</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+<link rel="stylesheet" href="./catalogue.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--color-accent-text)}a:hover{color:var(--color-accent-hover)}
+</style>
+</helmet>
+<div class="cat" data-theme="dark">
+<header class="cat__head"><p class="cat__eyebrow">Étape 3 · Composants · 6/6</p><h1 class="cat__title">Navigation</h1><p class="cat__lead">L’en-tête porte le logo, la navigation principale et la recherche. Le fil d’Ariane apparaît en haut de la fiche projet.</p></header>
+<section class="cat__section"><h2 class="cat__h2">En-tête de l’application<span class="cat__src">maître : AppHeader · il contient Nav, SearchField et Button</span></h2><div class="cat__grid cat__grid--1"><div class="cat__item cat__item--fill"><span class="cat__label">Tableau de bord</span><dc-import name="AppHeader"  hint-size="100%,56px"></dc-import></div><div class="cat__item cat__item--fill"><span class="cat__label">Réglages</span><dc-import name="AppHeader" current="1" hint-size="100%,56px"></dc-import></div></div></section>
+<section class="cat__section"><h2 class="cat__h2">Navigation principale<span class="cat__src">maître : Nav</span></h2><div class="cat__grid cat__grid--3"><div class="cat__item"><span class="cat__label">Page en cours</span><dc-import name="Nav"  hint-size="260px,32px"></dc-import></div><div class="cat__item"><span class="cat__label">Survol</span><dc-import name="Nav" hover="1" hint-size="260px,32px"></dc-import></div><div class="cat__item"><span class="cat__label">Focus clavier</span><dc-import name="Nav" focus="1" hint-size="260px,32px"></dc-import></div></div></section>
+<section class="cat__section"><h2 class="cat__h2">Fil d’Ariane de la fiche projet<span class="cat__src">maître : Breadcrumb</span></h2><div class="cat__grid cat__grid--3"><div class="cat__item"><span class="cat__label">Normal</span><dc-import name="Breadcrumb"  hint-size="320px,24px"></dc-import></div><div class="cat__item"><span class="cat__label">Survol du lien</span><dc-import name="Breadcrumb" state="hover" hint-size="320px,24px"></dc-import></div><div class="cat__item"><span class="cat__label">Focus clavier</span><dc-import name="Breadcrumb" state="focus" project="carnet-mobile" hue="3" hint-size="320px,24px"></dc-import></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

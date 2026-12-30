@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Menu déroulant</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="menu" role="menu" aria-label="{{ label }}">
+<sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ true }}"><span class="menu__label">{{ label }}</span></sc-if>
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="4"><button type="button" role="menuitem" class="{{ it.cls }}" disabled="{{ it.disabled }}"><dc-import name="Icon" icon="{{ it.icon }}" hint-size="16px,16px"></dc-import><span class="menu__text">{{ it.label }}</span><span class="menu__hint">{{ it.hint }}</span></button></sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label": {"editor": "text", "default": "Exporter l’historique"}, "items": {"editor": "text", "default": "Markdown|.md|download,JSON|.json|download,TXT|.txt|download,CSV|.csv|download"}, "hover": {"editor": "int", "default": -1, "min": -1, "max": 9}, "focus": {"editor": "int", "default": -1, "min": -1, "max": 9}, "disabledIndex": {"editor": "int", "default": -1, "min": -1, "max": 9}, "$preview": {"width": 240, "height": 200}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"label": "Exporter l’historique", "items": "Markdown|.md|download,JSON|.json|download,TXT|.txt|download,CSV|.csv|download", "hover": -1, "focus": -1, "disabledIndex": -1};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const h = Number(prop('hover') ?? -1), f = Number(prop('focus') ?? -1), d = Number(prop('disabledIndex') ?? -1);
+return { label: prop('label') ?? '', hasLabel: !!prop('label'),
+  items: (prop('items') ?? '').split(',').map((s, i) => { const [l, hint, ic] = s.split('|');
+    return { label: l, hint: hint || '', icon: ic || 'download', disabled: i === d,
+      cls: 'menu__item' + (i === h ? ' is-hover' : '') + (i === f ? ' is-focus' : '') + (i === d ? ' is-disabled' : '') }; }) };
+}
+}
+</script>
+</body>
+</html>

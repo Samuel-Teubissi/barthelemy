@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Interrupteur</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<label class="{{ cls }}"><input type="checkbox" role="switch" class="visually-hidden" defaultChecked="{{ on }}" disabled="{{ disabled }}" onChange="{{ change }}">
+<span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+<span>{{ label }}</span><span class="switch__state">{{ stateText }}</span></label>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label": {"editor": "text", "default": "Démarrer avec Windows"}, "on": {"editor": "boolean", "default": false}, "state": {"editor": "enum", "options": ["default", "hover", "focus", "disabled"], "default": "default"}, "$preview": {"width": 300, "height": 32}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"label": "Démarrer avec Windows", "on": false, "state": "default"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const s = prop('state') ?? 'default', on = prop('on') ?? false;
+const cur = this.state?.v ?? on;
+return { cls: 'switch' + (cur ? ' is-on' : '') + (s === 'disabled' ? ' is-disabled' : (s !== 'default' ? ' is-' + s : '')), on: on, disabled: s === 'disabled', label: prop('label') ?? '', stateText: cur ? 'Activé' : 'Désactivé',
+  change: (e) => { const v = e.target.checked; this.setState({ v }); if (this.props.onToggle) this.props.onToggle(v); } };
+}
+}
+</script>
+</body>
+</html>

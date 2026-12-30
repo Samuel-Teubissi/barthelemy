@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fil d’Ariane</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav class="crumbs" aria-label="Fil d’Ariane">
+<a href="{{ href }}" class="{{ linkCls }}">Tableau de bord</a><dc-import name="Icon" icon="chevron-right" size="sm" hint-size="14px,14px"></dc-import>
+<span class="crumbs__current" data-project style="--project-hue: {{ hv }}" aria-current="page"><span class="dot"></span>{{ name }}</span>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"project": {"editor": "text", "default": "atelier-api"}, "hue": {"editor": "enum", "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "default": "6"}, "state": {"editor": "enum", "options": ["default", "hover", "focus"], "default": "default"}, "$preview": {"width": 360, "height": 32}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"project": "atelier-api", "hue": "6", "state": "default"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const hueVar = (h) => (String(h) === 'multi' ? 'var(--hue-multi)' : 'var(--hue-project-' + h + ')');
+const s = prop('state') ?? 'default';
+return { href: this.props.href || '#', linkCls: s === 'default' ? '' : 'is-' + s, name: prop('project') ?? '', hv: hueVar(prop('hue') ?? '6') };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carte projet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<a href="{{ href }}" class="{{ cls }}" data-project style="--project-hue: {{ hv }}" aria-busy="{{ loading }}">
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div class="pcard__head"><span class="skeleton skeleton--dot"></span><span class="skeleton skeleton--title skeleton--md"></span></div><span class="skeleton skeleton--line skeleton--lg"></span><span class="skeleton skeleton--block"></span><span class="skeleton skeleton--line skeleton--xs"></span></sc-if>
+<sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}">
+<div class="pcard__head"><span class="dot" aria-hidden="true"></span><span class="pcard__name">{{ name }}</span><span class="pcard__open"><dc-import name="Icon" icon="arrow-up-right" hint-size="16px,16px"></dc-import></span></div>
+<span class="pcard__path">{{ path }}</span>
+<div class="pcard__stats">
+<span><span class="pcard__k">Prompts</span><span class="pcard__v">{{ prompts }}</span></span>
+<span><span class="pcard__k">Temps passé{{ approx }}</span><span class="pcard__v">{{ time }}</span></span>
+<span><span class="pcard__k">Dernière activité</span><span class="pcard__v">{{ last }}</span></span>
+</div>
+<div class="pcard__foot"><dc-import name="StatusBadge" kind="{{ status }}" commits="{{ commits }}" hint-size="150px,20px"></dc-import>
+<dc-import name="AgentBadge" agent="{{ agent }}" hint-size="104px,20px"></dc-import></div>
+</sc-if>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"project": {"editor": "text", "default": "atelier-api"}, "hue": {"editor": "enum", "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "default": "6"}, "path": {"editor": "text", "default": "D:\\dev\\atelier-api"}, "agent": {"editor": "enum", "options": ["Claude Code", "Cursor", "Codex", "Gemini CLI"], "default": "Claude Code"}, "prompts": {"editor": "text", "default": "412"}, "time": {"editor": "text", "default": "31 h 20"}, "last": {"editor": "text", "default": "il y a 2 h"}, "status": {"editor": "enum", "options": ["ok", "stale"], "default": "ok"}, "commits": {"editor": "int", "default": 3, "min": 1, "max": 999}, "estimate": {"editor": "boolean", "default": false}, "state": {"editor": "enum", "options": ["default", "hover", "focus", "loading"], "default": "default"}, "$preview": {"width": 380, "height": 232}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"project": "atelier-api", "hue": "6", "path": "D:\\dev\\atelier-api", "agent": "Claude Code", "prompts": "412", "time": "31 h 20", "last": "il y a 2 h", "status": "ok", "commits": 3, "estimate": false, "state": "default"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const hueVar = (h) => (String(h) === 'multi' ? 'var(--hue-multi)' : 'var(--hue-project-' + h + ')');
+const s = prop('state') ?? 'default', name = prop('project') ?? 'projet';
+return { href: this.props.href || '#', cls: 'pcard' + (s === 'hover' || s === 'focus' ? ' is-' + s : ''), hv: hueVar(prop('hue') ?? '6'), loading: s === 'loading', ready: s !== 'loading',
+  name: name, path: prop('path') ?? '', agent: prop('agent') ?? 'Claude Code', prompts: prop('prompts') ?? '', time: prop('time') ?? '',
+  approx: (prop('estimate') ?? false) ? ' (estimé)' : '', last: prop('last') ?? '', status: prop('status') ?? 'ok', commits: Number(prop('commits') ?? 3) };
+}
+}
+</script>
+</body>
+</html>

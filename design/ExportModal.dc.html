@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Export de l’historique</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="scrim scrim--center" onClick="{{ outside }}" onKeyDown="{{ onKey }}">
+<div class="modal" role="dialog" aria-modal="true" aria-label="Exporter l’historique">
+<div class="modal__head"><div class="drawer__id"><h2 class="modal__title">Exporter l’historique</h2><span class="panel__source">{{ scope }}</span></div><dc-import name="Button" variant="ghost" size="sm" icon-only="{{ true }}" icon="x" label="Fermer" on-press="{{ close }}" hint-size="28px,28px"></dc-import></div>
+<div class="modal__body">
+<div class="field-wrap"><span class="field-label">Format</span><dc-import name="Segmented" options="Markdown,JSON,TXT,CSV" selected="{{ format }}" on-select="{{ setFormat }}" aria="Format d’export" hint-size="300px,32px"></dc-import></div>
+<dc-import name="Select" field-label="Période" icon="calendar" value="{{ period }}" options="{{ periodList }}" on-select="{{ setPeriod }}" hint-size="460px,52px"></dc-import>
+<div class="export__mask"><dc-import name="Switch" label="Masquer les secrets" on="{{ startMask }}" on-toggle="{{ setMask }}" hint-size="260px,24px"></dc-import><span class="field-help">{{ maskHelp }}</span></div>
+<div class="field-wrap"><span class="field-label">Aperçu · {{ file }}</span><pre class="export__preview">{{ preview }}</pre></div>
+<span class="panel__source" role="status">{{ status }}</span>
+</div>
+<div class="modal__foot"><dc-import name="Button" variant="secondary" label="Annuler" on-press="{{ close }}" hint-size="96px,32px"></dc-import><dc-import name="Button" variant="primary" icon="download" label="{{ action }}" on-press="{{ run }}" hint-size="180px,32px"></dc-import></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scope": {"editor": "text", "default": "atelier-api"}, "periods": {"editor": "text", "default": "7 derniers jours=16,30 derniers jours=96,Cette année=715,Tout l’historique=715"}, "slug": {"editor": "text", "default": "atelier-api"}, "$preview": {"width": 1280, "height": 900}}'>
+class Component extends DCLogic {
+state = { format: 0, period: null, mask: true, done: false };
+renderVals() {
+const s = this.state;
+const periods = String(this.props.periods ?? '7 derniers jours=16,30 derniers jours=96,Cette année=715,Tout l’historique=715').split(',').map((x) => x.split('='));
+const wanted = s.period ?? this.props.period;
+const current = periods.find((p) => p[0] === wanted) ?? periods[periods.length - 1];
+const ext = ['md', 'json', 'txt', 'csv'][s.format];
+const secret = s.mask ? '••••••••' : 'sk-exemple-4f9a2c71';
+const line = 'Teste le paiement avec la clé ' + secret;
+const preview = ['## 23 décembre 2026\n\n- **14:32** (4 min) — ' + line, '[\n  {\n    "date": "2026-12-23T14:32",\n    "minutes": 4,\n    "prompt": "' + line + '"\n  }\n]', '23/12/2026 14:32 (4 min)\n' + line, 'date,heure,minutes,prompt\n2026-12-23,14:32,4,"' + line + '"'][s.format];
+const file = 'barthelemy-' + (this.props.slug ?? 'atelier-api') + '.' + ext;
+const close = () => { if (this.props.onClose) this.props.onClose(); };
+return { scope: this.props.scope ?? 'atelier-api', format: s.format, setFormat: (i) => this.setState({ format: i, done: false }),
+  period: current[0], periodList: periods.map((p) => p[0]).join(','), setPeriod: (v) => this.setState({ period: v, done: false }),
+  startMask: true, setMask: (v) => this.setState({ mask: v, done: false }),
+  maskHelp: s.mask ? 'Les clés, jetons et mots de passe repérés sont remplacés par des points.' : 'Attention : le fichier contiendra les secrets en clair.',
+  file, preview, action: 'Exporter ' + current[1] + ' prompts', status: s.done ? 'Export simulé : ' + file + ' (maquette, aucun fichier écrit)' : '',
+  run: () => { this.setState({ done: true }); if (this.props.onDone) this.props.onDone(file); }, close, outside: (e) => { if (e.target === e.currentTarget) close(); }, onKey: (e) => { if (e.key === 'Escape') close(); } };
+}
+}
+</script>
+</body>
+</html>

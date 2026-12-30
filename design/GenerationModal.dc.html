@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Génération d’état</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="scrim scrim--center" onClick="{{ outside }}" onKeyDown="{{ onKey }}">
+<div class="modal" role="dialog" aria-modal="true" aria-label="Générer le nouvel état">
+<div class="modal__head"><h2 class="modal__title">Générer le nouvel état</h2><dc-import name="Button" variant="ghost" size="sm" icon-only="{{ true }}" icon="x" label="Fermer" on-press="{{ close }}" hint-size="28px,28px"></dc-import></div>
+<div class="modal__body"><span class="panel__source">{{ scope }}</span>
+<sc-if value="{{ running }}" hint-placeholder-val="{{ true }}"><dc-import name="GenIndicator" state="running" time="{{ elapsed }}" hint-size="260px,20px"></dc-import>
+<dc-import name="ProgressCells" value="{{ progress }}" label="Génération de l’état" hint-size="460px,24px"></dc-import>
+<ol class="gen-steps"><sc-for list="{{ steps }}" as="s" hint-placeholder-count="4"><li class="{{ s.cls }}"><span class="gen-steps__mark" aria-hidden="true">{{ s.mark }}</span>{{ s.label }}</li></sc-for></ol></sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><dc-import name="GenIndicator" state="done" time="18 s" hint-size="260px,20px"></dc-import>
+<ul class="panel__list"><sc-for list="{{ lines }}" as="t" hint-placeholder-count="3"><li>{{ t }}</li></sc-for></ul>
+<span class="field-help">Rien n’est remplacé tant que tu n’as pas enregistré.</span></sc-if>
+<sc-if value="{{ noCli }}" hint-placeholder-val="{{ false }}"><div class="panel__notice"><dc-import name="Icon" icon="terminal" hint-size="16px,16px"></dc-import><span>Le CLI de Claude n’est pas connecté. Barthélemy en a besoin pour résumer l’avancement.</span></div>
+<ol class="gen-howto"><li>Vérifie que Claude Code est installé : lance <span class="code">claude --version</span> dans un terminal.</li><li>Ouvre les Réglages et indique le chemin dans « Chemin du CLI Claude ».</li><li>Clique sur « Tester la connexion », puis relance la génération.</li></ol></sc-if></div>
+<div class="modal__foot"><sc-if value="{{ running }}" hint-placeholder-val="{{ true }}"><dc-import name="Button" variant="secondary" label="Annuler" on-press="{{ close }}" hint-size="96px,32px"></dc-import></sc-if>
+<sc-if value="{{ done }}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="ghost" label="Ignorer" on-press="{{ close }}" hint-size="90px,32px"></dc-import><dc-import name="Button" variant="primary" icon="check" label="Enregistrer l’état" on-press="{{ save }}" hint-size="170px,32px"></dc-import></sc-if>
+<sc-if value="{{ noCli }}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="secondary" label="Annuler" on-press="{{ close }}" hint-size="96px,32px"></dc-import><dc-import name="Button" variant="primary" icon="settings" label="Ouvrir les réglages" href="Reglages.dc.html" hint-size="180px,32px"></dc-import></sc-if></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start": {"editor": "enum", "options": ["run", "done", "nocli"], "default": "run"}, "project": {"editor": "text", "default": "barthelemy"}, "commits": {"editor": "int", "default": 7, "min": 0, "max": 999}, "$preview": {"width": 1280, "height": 900}}'>
+class Component extends DCLogic {
+state = { progress: 0 };
+componentDidMount() { if ((this.props.start ?? 'run') !== 'run') return;
+  this.timer = setInterval(() => { const v = Math.min(100, this.state.progress + 4); if (v >= 100) clearInterval(this.timer); this.setState({ progress: v }); }, 200); }
+componentWillUnmount() { clearInterval(this.timer); }
+renderVals() {
+const close = () => { if (this.props.onClose) this.props.onClose(); };
+const base = { close, outside: (e) => { if (e.target === e.currentTarget) close(); }, onKey: (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } } };
+const start = this.props.start ?? 'run', v = this.state.progress;
+const running = start === 'run' && v < 100;
+const L = ['Lecture de la fiche brain', 'Analyse des commits', 'Relecture des prompts récents', 'Rédaction du résumé'];
+const at = Math.floor(v / 25);
+return { ...base, scope: (this.props.project ?? 'barthelemy') + ' · ' + Number(this.props.commits ?? 7) + ' commits depuis le dernier état', running, done: start === 'done' || (start === 'run' && v >= 100), noCli: start === 'nocli',
+  progress: v, elapsed: Math.round(v / 5.5) + ' s', steps: L.map((label, i) => ({ label, mark: i < at ? '✓' : (i === at ? '›' : '·'), cls: i < at ? 'is-done' : (i === at ? 'is-current' : '') })),
+  lines: String(this.props.lines ?? 'Fiche barthelemy, sélecteur de couleur et notifications : ajoutés.|Génération d’état et prompt complet : maquettés, à valider.|Prochaine étape : états vides, chargement et erreur.').split('|'),
+  save: () => { if (this.props.onSave) this.props.onSave(); close(); } };
+}
+}
+</script>
+</body>
+</html>

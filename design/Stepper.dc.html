@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Étapes de l’assistant</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<ol class="stepper"><sc-for list="{{ items }}" as="s" hint-placeholder-count="4"><li class="{{ s.cls }}" aria-current="{{ s.cur }}"><span class="stepper__num">{{ s.num }}</span><span>{{ s.label }}</span></li></sc-for></ol>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current": {"editor": "int", "default": 1, "min": 0, "max": 4}, "steps": {"editor": "text", "default": "Hooks,Historique,Brain,CLI"}, "$preview": {"width": 640, "height": 32}}'>
+class Component extends DCLogic {
+renderVals() {
+const c = Number(this.props.current ?? 1);
+return { items: String(this.props.steps ?? 'Hooks,Historique,Brain,CLI').split(',').map((label, i) => ({ label, num: i < c ? '✓' : String(i + 1), cur: i === c ? 'step' : 'false',
+  cls: 'stepper__item' + (i === c ? ' is-current' : '') + (i < c ? ' is-done' : '') })) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>État vide</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{ cls }}">
+<span class="empty__mark" aria-hidden="true"><span></span><span></span><span></span></span>
+<h3 class="empty__title">{{ title }}</h3><p class="empty__text">{{ text }}</p>
+<div class="empty__actions"><sc-if value="{{ hasSecondary }}" hint-placeholder-val="{{ false }}"><dc-import name="Button" variant="secondary" label="{{ secondary }}" href="{{ secondaryHref }}" on-press="{{ onSecondary }}" hint-size="120px,32px"></dc-import></sc-if><sc-if value="{{ hasAction }}" hint-placeholder-val="{{ true }}"><dc-import name="Button" variant="primary" label="{{ action }}" icon="{{ actionIcon }}" href="{{ href }}" on-press="{{ onAction }}" hint-size="180px,32px"></dc-import></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant": {"editor": "enum", "options": ["empty", "error"], "default": "empty"}, "title": {"editor": "text", "default": "Aucun projet suivi pour l’instant"}, "text": {"editor": "text", "default": "Installe les hooks et importe ton historique : Barthélemy retrouvera tes projets et tes prompts."}, "action": {"editor": "text", "default": "Lancer le premier lancement"}, "actionIcon": {"editor": "enum", "options": ["search", "chevron-down", "chevron-up", "chevron-right", "chevron-left", "check", "x", "alert", "clock", "refresh", "copy", "download", "folder", "settings", "calendar", "terminal", "info", "plus", "filter", "slash", "grid", "book", "shield", "more", "external", "home"], "default": "chevron-right"}, "secondary": {"editor": "text", "default": ""}, "$preview": {"width": 520, "height": 280}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"variant": "empty", "title": "Aucun projet suivi pour l’instant", "text": "Installe les hooks et importe ton historique : Barthélemy retrouvera tes projets et tes prompts.", "action": "Lancer le premier lancement", "actionIcon": "chevron-right", "secondary": ""};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const v = prop('variant') ?? 'empty';
+return { href: this.props.href ?? '', secondaryHref: this.props.secondaryHref ?? '', onAction: () => { if (this.props.onAction) this.props.onAction(); }, onSecondary: () => { if (this.props.onSecondary) this.props.onSecondary(); }, cls: 'empty' + (v === 'error' ? ' is-error' : ''), title: prop('title') ?? '', text: prop('text') ?? '',
+  action: prop('action') ?? '', hasAction: !!prop('action'), actionIcon: prop('actionIcon') ?? 'chevron-right', secondary: prop('secondary') ?? '', hasSecondary: !!prop('secondary') };
+}
+}
+</script>
+</body>
+</html>

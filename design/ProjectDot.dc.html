@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pastille de projet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<span class="{{ cls }}" data-project style="--project-hue: {{ hv }}" role="img" aria-label="{{ aria }}"></span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"hue": {"editor": "enum", "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "multi"], "default": "1"}, "aria": {"editor": "text", "default": "Couleur du projet"}, "$preview": {"width": 40, "height": 40}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"hue": "1", "aria": "Couleur du projet"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const hueVar = (h) => (String(h) === 'multi' ? 'var(--hue-multi)' : 'var(--hue-project-' + h + ')');
+const h = prop('hue') ?? '1';
+return { cls: 'dot' + (h === 'multi' ? ' dot--multi' : ''), hv: hueVar(h), aria: prop('aria') ?? '' };
+}
+}
+</script>
+</body>
+</html>

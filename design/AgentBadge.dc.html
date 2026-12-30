@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Badge d’agent</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<span class="agent"><dc-import name="Icon" icon="terminal" size="sm" hint-size="14px,14px"></dc-import>{{ agent }}</span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"agent": {"editor": "enum", "options": ["Claude Code", "Cursor", "Codex", "Gemini CLI"], "default": "Claude Code"}, "$preview": {"width": 160, "height": 32}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"agent": "Claude Code"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+return { agent: prop('agent') ?? 'Claude Code' };
+}
+}
+</script>
+</body>
+</html>

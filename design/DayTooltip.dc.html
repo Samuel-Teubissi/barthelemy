@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Info-bulle d’un jour</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="tooltip daytip" role="tooltip">
+<span class="tooltip__title">{{ date }}</span><span class="tooltip__meta">{{ total }}</span>
+<div class="daytip__list"><sc-for list="{{ rows }}" as="r" hint-placeholder-count="3"><div class="daytip__row" data-project style="--project-hue: {{ r.hv }}"><span class="dot"></span><span class="daytip__name">{{ r.name }}</span><span class="daytip__num">{{ r.prompts }} prompts</span><span class="daytip__num">{{ r.minutes }}</span></div></sc-for></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"date": {"editor": "text", "default": "Mardi 9 décembre 2026"}, "total": {"editor": "text", "default": "23 prompts · 3 h 05 · 3 projets"}, "rows": {"editor": "text", "default": "atelier-api:6:12:1 h 40,carnet-mobile:3:8:55 min,site-vitrine:9:3:30 min"}, "$preview": {"width": 340, "height": 160}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"date": "Mardi 9 décembre 2026", "total": "23 prompts · 3 h 05 · 3 projets", "rows": "atelier-api:6:12:1 h 40,carnet-mobile:3:8:55 min,site-vitrine:9:3:30 min"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const hueVar = (h) => (String(h) === 'multi' ? 'var(--hue-multi)' : 'var(--hue-project-' + h + ')');
+return { date: prop('date') ?? '', total: prop('total') ?? '', rows: (prop('rows') ?? '').split(',').filter(Boolean).map((s) => { const [n, h, p, m] = s.split(':'); return { name: n, hv: hueVar(h), prompts: p, minutes: m }; }) };
+}
+}
+</script>
+</body>
+</html>

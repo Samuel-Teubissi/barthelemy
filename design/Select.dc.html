@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Liste déroulante</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="field-wrap select-wrap" onKeyDown="{{ onKey }}" onBlur="{{ onLeave }}">
+<sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ false }}"><span class="field-label">{{ fieldLabel }}</span></sc-if>
+<button type="button" onClick="{{ toggle }}" class="{{ cls }}" aria-haspopup="listbox" aria-expanded="{{ open }}" disabled="{{ disabled }}" aria-invalid="{{ invalid }}">
+<sc-if value="{{ hasIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" hint-size="16px,16px"></dc-import></sc-if>
+<span class="select__value">{{ value }}</span><dc-import name="Icon" icon="{{ chevron }}" hint-size="16px,16px"></dc-import>
+</button>
+<sc-if value="{{ showList }}" hint-placeholder-val="{{ false }}"><div class="menu select__list" role="listbox"><sc-for list="{{ items }}" as="it" hint-placeholder-count="2"><button type="button" role="option" aria-selected="{{ it.sel }}" class="menu__item" onMouseDown="{{ keep }}" onClick="{{ it.pick }}"><span class="menu__text">{{ it.label }}</span><span class="select__check" style="visibility: {{ it.mark }}"><dc-import name="Icon" icon="check" size="sm" hint-size="14px,14px"></dc-import></span></button></sc-for></div></sc-if>
+<sc-if value="{{ invalid }}" hint-placeholder-val="{{ false }}"><span class="field-help is-error"><dc-import name="Icon" icon="alert" size="sm" hint-size="14px,14px"></dc-import>{{ help }}</span></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"value": {"editor": "text", "default": "Les 30 derniers jours"}, "fieldLabel": {"editor": "text", "default": ""}, "icon": {"editor": "enum", "options": ["", "search", "chevron-down", "chevron-up", "chevron-right", "chevron-left", "check", "x", "alert", "clock", "refresh", "copy", "download", "folder", "settings", "calendar", "terminal", "info", "plus", "filter", "slash", "grid", "book", "shield", "more", "external", "home"], "default": ""}, "size": {"editor": "enum", "options": ["md", "sm"], "default": "md"}, "state": {"editor": "enum", "options": ["default", "hover", "focus", "open", "disabled", "error"], "default": "default"}, "help": {"editor": "text", "default": "Choisis une période"}, "$preview": {"width": 280, "height": 64}}'>
+class Component extends DCLogic {
+state = { open: false };
+renderVals() {
+const DEF = {"value": "Les 30 derniers jours", "fieldLabel": "", "icon": "", "size": "md", "state": "default", "help": "Choisis une période"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const opts = String(this.props.options ?? '').split(',').filter(Boolean);
+const listOpen = this.state.open && opts.length > 0;
+const s = listOpen ? 'open' : (prop('state') ?? 'default');
+return {
+  showList: listOpen, toggle: () => this.setState((st) => ({ open: !st.open })), keep: (e) => e.preventDefault(),
+  onKey: (e) => { if (e.key === 'Escape') this.setState({ open: false }); },
+  onLeave: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) this.setState({ open: false }); },
+  items: opts.map((o) => ({ label: o, sel: o === String(prop('value')), mark: o === String(prop('value')) ? 'visible' : 'hidden', pick: () => { this.setState({ open: false }); if (this.props.onSelect) this.props.onSelect(o); } })),
+  cls: 'field select' + ((prop('size') ?? 'md') === 'sm' ? ' field--sm' : '') + (s === 'hover' || s === 'focus' ? ' is-' + s : '') + (s === 'open' ? ' is-open' : '') + (s === 'error' ? ' is-error' : '') + (s === 'disabled' ? ' is-disabled' : ''),
+  value: prop('value') ?? '', open: s === 'open', disabled: s === 'disabled', invalid: s === 'error',
+  help: prop('help') ?? '', fieldLabel: prop('fieldLabel') ?? '', hasLabel: !!prop('fieldLabel'),
+  icon: prop('icon') || 'calendar', hasIcon: !!prop('icon'), chevron: s === 'open' ? 'chevron-up' : 'chevron-down'
+};
+}
+}
+</script>
+</body>
+</html>

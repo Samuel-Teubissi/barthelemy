@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Puce de projet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<span class="{{ cls }}" data-project style="--project-hue: {{ hv }}"><span class="dot" aria-hidden="true"></span>{{ name }}</span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"project": {"editor": "text", "default": "atelier-api"}, "hue": {"editor": "enum", "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "default": "1"}, "state": {"editor": "enum", "options": ["default", "hover"], "default": "default"}, "$preview": {"width": 200, "height": 32}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"project": "atelier-api", "hue": "1", "state": "default"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const hueVar = (h) => (String(h) === 'multi' ? 'var(--hue-multi)' : 'var(--hue-project-' + h + ')');
+return { cls: 'chip' + ((prop('state') ?? 'default') === 'hover' ? ' is-hover' : ''), hv: hueVar(prop('hue') ?? '1'), name: prop('project') ?? '' };
+}
+}
+</script>
+</body>
+</html>

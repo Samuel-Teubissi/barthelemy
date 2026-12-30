@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Grille 7 jours × 24 heures</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="hours" role="img" aria-label="Activité par jour de la semaine et par heure">
+<span></span><span class="hours__h">0 h</span><span class="hours__h">6 h</span><span class="hours__h">12 h</span><span class="hours__h">18 h</span>
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><span>{{ d.label }}</span><sc-for list="{{ d.hours }}" as="h" hint-placeholder-count="24"><span class="{{ h.cls }}" data-project style="--project-hue: {{ h.hv }}"></span></sc-for></sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"seed": {"editor": "int", "default": 5, "min": 1, "max": 99}, "$preview": {"width": 520, "height": 140}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"seed": 5};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const hueVar = (h) => (String(h) === 'multi' ? 'var(--hue-multi)' : 'var(--hue-project-' + h + ')');
+let s = (Number(prop('seed') ?? 5)) * 1103 + 7;
+const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+const hues = ['6', '3', '9', '1'];
+const days = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'].map((label, di) => ({ label: label, hours: Array.from({ length: 24 }, (_, hr) => {
+  const work = (hr >= 9 && hr <= 12) || (hr >= 14 && hr <= 18) || (hr >= 21 && hr <= 23 && di % 2 === 0);
+  const p = work ? (di > 4 ? 0.35 : 0.8) : 0.04; if (rnd() > p) return { cls: 'cell', hv: hueVar('6') };
+  const multi = rnd() < 0.15; const lv = 1 + Math.floor(rnd() * 4);
+  return { cls: 'cell cell--' + lv + (multi ? ' cell--multi' : ''), hv: hueVar(multi ? 'multi' : hues[Math.floor(rnd() * hues.length)]) }; }) }));
+if (prop('data')) { String(prop('data')).split(';').forEach((row, di) => row.split(',').forEach((c, hr) => { const [l, h] = c.split(':'); const lv = Number(l);
+  days[di].hours[hr] = { cls: 'cell' + (lv ? ' cell--' + lv : '') + (h === 'multi' && lv ? ' cell--multi' : ''), hv: hueVar(h || '6') }; })); }
+return { days: days };
+}
+}
+</script>
+</body>
+</html>

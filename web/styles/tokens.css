@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Barthélemy — tokens.css
+   Jetons de design : 1. primitifs · 2. sémantiques (sombre par défaut, clair)
+   · 3. composants. Ne jamais écrire une valeur en dur ailleurs : tout passe
+   par ces variables. Le thème clair ne redéfinit QUE les jetons sémantiques.
+   Polices à charger par l'application : IBM Plex Sans (400, 500, 600) et
+   IBM Plex Mono (400, 500, 600).
+   ========================================================================== */
+
+/* 1. PRIMITIFS ------------------------------------------------------------ */
+:root {
+  /* Gris froids (teinte 265) */
+  --gray-0: oklch(1.000 0.000 265); /* #FFFFFF */
+  --gray-50: oklch(0.975 0.003 265); /* #F6F7F9 */
+  --gray-100: oklch(0.955 0.005 265); /* #EEF0F4 */
+  --gray-150: oklch(0.925 0.006 265); /* #E4E6EA */
+  --gray-200: oklch(0.890 0.007 265); /* #D8DBDF */
+  --gray-300: oklch(0.800 0.009 265); /* #BBBEC4 */
+  --gray-400: oklch(0.700 0.011 265); /* #9B9EA5 */
+  --gray-500: oklch(0.590 0.012 265); /* #7A7D85 */
+  --gray-600: oklch(0.480 0.013 265); /* #5A5E65 */
+  --gray-700: oklch(0.385 0.013 265); /* #40444B */
+  --gray-800: oklch(0.290 0.012 265); /* #282B31 */
+  --gray-850: oklch(0.245 0.011 265); /* #1E2026 */
+  --gray-900: oklch(0.205 0.010 265); /* #15171C */
+  --gray-950: oklch(0.165 0.009 265); /* #0C0E12 */
+
+  /* Accents : violet, ambre, bleu */
+  --violet-300: oklch(0.790 0.120 295); /* #C0ABFE */
+  --violet-400: oklch(0.675 0.177 295); /* #A07CF7 */
+  --violet-600: oklch(0.582 0.202 289); /* #7C5CE8 */
+  --violet-700: oklch(0.500 0.210 289); /* #663ED0 */
+  --amber-300: oklch(0.870 0.110 75); /* #FFCA80 */
+  --amber-400: oklch(0.787 0.147 73); /* #F2A93B */
+  --amber-600: oklch(0.624 0.145 61); /* #C46F00 */
+  --amber-700: oklch(0.555 0.145 52);
+  --gray-550: oklch(0.550 0.012 265);
+  --blue-300: oklch(0.830 0.090 236); /* #8DD1FA */
+  --blue-400: oklch(0.731 0.137 236); /* #3CB4F2 */
+  --blue-600: oklch(0.593 0.141 245); /* #1984CC */
+  --blue-700: oklch(0.500 0.130 248); /* #0B67A9 */
+
+  /* États */
+  --cyan-400: oklch(0.800 0.110 200); /* #56D3DA */
+  --cyan-700: oklch(0.500 0.090 205); /* #00717A */
+  --red-400: oklch(0.720 0.160 25); /* #F97770 */
+  --red-700: oklch(0.520 0.190 27); /* #BE2323 */
+  --green-400: oklch(0.760 0.170 150); /* #4FCE74 */
+  --green-700: oklch(0.540 0.150 150); /* #02853C */
+
+  /* Teintes de projet : aucune entre 90° et 170°, le vert est réservé
+     à l'état « plusieurs projets le même jour ». */
+  --hue-project-1: 18; /* Corail */
+  --hue-project-2: 42; /* Orange */
+  --hue-project-3: 68; /* Ambre */
+  --hue-project-4: 200; /* Turquoise */
+  --hue-project-5: 222; /* Azur */
+  --hue-project-6: 245; /* Bleu */
+  --hue-project-7: 268; /* Indigo */
+  --hue-project-8: 292; /* Violet */
+  --hue-project-9: 318; /* Orchidée */
+  --hue-project-10: 342; /* Framboise */
+  --hue-multi: 150; /* Vert réservé : plusieurs projets */
+
+  /* Espacements, base 4 px */
+  --space-1: 0.25rem; /* 4 px */
+  --space-2: 0.5rem; /* 8 px */
+  --space-3: 0.75rem; /* 12 px */
+  --space-4: 1rem; /* 16 px */
+  --space-5: 1.25rem; /* 20 px */
+  --space-6: 1.5rem; /* 24 px */
+  --space-7: 2rem; /* 32 px */
+  --space-8: 2.5rem; /* 40 px */
+  --space-9: 3rem; /* 48 px */
+  --space-10: 4rem; /* 64 px */
+
+  /* Rayons : courts, comme les cases légèrement arrondies du logo */
+  --radius-none: 0; /* Graphe dense */
+  --radius-sm: 2px; /* Cases du graphe, badges */
+  --radius-md: 4px; /* Boutons, champs, cartes */
+  --radius-lg: 6px; /* Fenêtres modales, menus */
+  --radius-full: 9999px; /* Pastilles de projet uniquement */
+
+  /* Typographie */
+  --font-sans: "IBM Plex Sans", system-ui, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-xs: 0.75rem; /* 12 px */
+  --text-sm: 0.8125rem; /* 13 px */
+  --text-md: 0.875rem; /* 14 px */
+  --text-lg: 1rem; /* 16 px */
+  --text-xl: 1.25rem; /* 20 px */
+  --text-2xl: 1.5rem; /* 24 px */
+  --text-3xl: 2rem; /* 32 px */
+  --text-4xl: 2.5rem; /* 40 px */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --leading-tight: 1.15;
+  --leading-snug: 1.25;
+  --leading-normal: 1.3;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-caps: 0.06em;
+
+  /* Bordures */
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+
+  /* Ombres (leur couleur est un jeton sémantique) */
+  --shadow-sm: 0 1px 2px var(--shadow-color);
+  --shadow-md: 0 2px 4px var(--shadow-color), 0 8px 16px var(--shadow-color);
+  --shadow-lg: 0 4px 8px var(--shadow-color), 0 24px 48px var(--shadow-color);
+
+  /* Animation */
+  --duration-instant: 80ms; /* Survol, case du graphe */
+  --duration-fast: 140ms; /* Boutons, interrupteurs */
+  --duration-base: 200ms; /* Menus, info-bulles, onglets */
+  --duration-slow: 320ms; /* Modales, panneau latéral */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Par défaut */
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1); /* Apparition */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1); /* Disparition */
+  --ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1); /* Léger rebond : interrupteurs */
+
+  /* Opacité et mélange */
+  --opacity-disabled: 0.45;
+  --mix-press: 84%;
+  /* Boucles */
+  --duration-spin: 1200ms; /* Indicateur de chargement en blocs */
+  --duration-pulse: 1600ms; /* Squelettes de chargement */
+
+  /* Superposition et icônes */
+  --z-dropdown: 100;
+  --z-panel: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 20px;
+  --icon-stroke: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-spin: 0ms;
+    --duration-pulse: 0ms;
+  }
+}
+
+/* 2. SÉMANTIQUES ---------------------------------------------------------- */
+/* Thème sombre : thème par défaut */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: var(--gray-950); /* Fond de l'application */
+  --color-surface: var(--gray-900); /* Cartes, panneaux */
+  --color-surface-raised: var(--gray-850); /* Menus, info-bulles, modales */
+  --color-surface-hover: var(--gray-800); /* Survol d'une ligne ou d'un bouton discret */
+  --color-border: var(--gray-800); /* Séparateurs */
+  --color-card-border: var(--color-border); /* Contour des cartes et blocs */
+  --color-card-border-hover: var(--color-border-strong);
+  --color-border-strong: var(--gray-700); /* Contour de champ, case vide */
+  --color-text: var(--gray-50); /* Texte principal */
+  --color-text-muted: var(--gray-300); /* Texte secondaire, libellés */
+  --color-text-subtle: var(--gray-400); /* Icônes, axes du graphe (pas de texte courant) */
+  --color-accent: var(--violet-400); /* Bouton principal, sélection */
+  --color-accent-hover: var(--violet-300); /* Survol du bouton principal */
+  --color-accent-text: var(--violet-300); /* Liens, texte en couleur d'accent */
+  --color-text-on-accent: var(--gray-950); /* Texte posé sur l'accent */
+  --color-focus: var(--blue-400); /* Anneau de focus clavier */
+  --color-success: var(--cyan-400); /* Badge « À jour » */
+  --color-warning: var(--amber-400); /* Badge « Obsolète » */
+  --color-danger: var(--red-400); /* Erreurs, bouton de suppression */
+  --color-multi: var(--green-400); /* Jour à plusieurs projets (réservé) */
+  --color-badge-text: var(--gray-300); /* Badge d'agent */
+  --color-field-border: var(--gray-400); /* Recherche, listes, saisie */
+  --color-field-border-active: var(--gray-300);
+  --color-badge-border: var(--gray-700);
+  --color-button-text: var(--gray-50); /* Bouton secondaire */
+  --color-button-border: var(--gray-700);
+  --color-seg-ring: var(--gray-400); /* Choix actif d'un contrôle segmenté */
+  --color-cell-empty: var(--gray-850); /* Case de graphe sans activité */
+  --logo-ink: var(--gray-50); /* Cases et pattes du logo, nom */
+  --logo-core: var(--violet-600); /* Case centrale du logo */
+  --color-accent-soft: color-mix(in oklch, var(--color-accent) 16%, var(--color-surface));
+  --color-success-soft: color-mix(in oklch, var(--color-success) 14%, var(--color-surface));
+  --color-warning-soft: color-mix(in oklch, var(--color-warning) 14%, var(--color-surface));
+  --color-danger-soft: color-mix(in oklch, var(--color-danger) 14%, var(--color-surface));
+  --color-overlay: oklch(0 0 0 / 0.6); /* Fond derrière une modale */
+  --shadow-color: oklch(0 0 0 / 0.45);
+  /* Graphe et couleur de projet : luminosité (l) et chroma (c) par palier ;
+     la teinte vient toujours de --project-hue. */
+  --cell-l-1: 0.36;
+  --cell-c-1: 0.07;
+  --cell-l-2: 0.48;
+  --cell-c-2: 0.1;
+  --cell-l-3: 0.61;
+  --cell-c-3: 0.13;
+  --cell-l-4: 0.75;
+  --cell-c-4: 0.14;
+  --project-l: 0.74;
+  --project-c: 0.14;
+  --project-text-l: 0.82;
+  --project-text-c: 0.1;
+}
+
+/* Thème clair : ne redéfinit que les jetons sémantiques */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: var(--gray-50); /* Fond de l'application */
+  --color-surface: var(--gray-0); /* Cartes, panneaux */
+  --color-surface-raised: var(--gray-0); /* Menus, info-bulles, modales */
+  --color-surface-hover: var(--gray-100); /* Survol d'une ligne ou d'un bouton discret */
+  --color-border: var(--gray-200); /* Séparateurs */
+  --color-card-border: var(--color-border); /* Contour des cartes et blocs */
+  --color-card-border-hover: var(--color-border-strong);
+  --color-border-strong: var(--gray-200); /* Contour de champ, case vide */
+  --color-text: var(--gray-950); /* Texte principal */
+  --color-text-muted: var(--gray-600); /* Texte secondaire, libellés */
+  --color-text-subtle: var(--gray-500); /* Icônes, axes du graphe (pas de texte courant) */
+  --color-accent: var(--violet-600); /* Bouton principal, sélection */
+  --color-accent-hover: var(--violet-700); /* Survol du bouton principal */
+  --color-accent-text: var(--violet-700); /* Liens, texte en couleur d'accent */
+  --color-text-on-accent: var(--gray-0); /* Texte posé sur l'accent */
+  --color-focus: var(--blue-600); /* Anneau de focus clavier */
+  --color-success: var(--cyan-700); /* Badge « À jour » */
+  --color-warning: var(--amber-700); /* Badge « Obsolète » */
+  --color-danger: var(--red-700); /* Erreurs, bouton de suppression */
+  --color-multi: var(--green-700); /* Jour à plusieurs projets (réservé) */
+  --color-badge-text: var(--gray-550); /* Badge d'agent */
+  --color-field-border: var(--gray-200); /* Recherche, listes, saisie */
+  --color-field-border-active: var(--gray-400);
+  --color-badge-border: var(--gray-200);
+  --color-button-text: var(--gray-600); /* Bouton secondaire */
+  --color-button-border: var(--gray-150);
+  --color-seg-ring: var(--gray-200); /* Choix actif d'un contrôle segmenté */
+  --color-cell-empty: var(--gray-100); /* Case de graphe sans activité */
+  --logo-ink: var(--gray-950); /* Cases et pattes du logo, nom */
+  --logo-core: var(--violet-400); /* Case centrale du logo */
+  --color-accent-soft: color-mix(in oklch, var(--color-accent) 16%, var(--color-surface));
+  --color-success-soft: color-mix(in oklab, var(--color-success) 9%, var(--color-surface));
+  --color-warning-soft: color-mix(in oklab, var(--color-warning) 9%, var(--color-surface));
+  --color-danger-soft: color-mix(in oklab, var(--color-danger) 9%, var(--color-surface));
+  --color-overlay: oklch(0.2 0.02 265 / 0.35); /* Fond derrière une modale */
+  --shadow-color: oklch(0.2 0.02 265 / 0.10);
+  /* Graphe et couleur de projet : luminosité (l) et chroma (c) par palier ;
+     la teinte vient toujours de --project-hue. */
+  --cell-l-1: 0.88;
+  --cell-c-1: 0.05;
+  --cell-l-2: 0.78;
+  --cell-c-2: 0.09;
+  --cell-l-3: 0.66;
+  --cell-c-3: 0.12;
+  --cell-l-4: 0.54;
+  --cell-c-4: 0.14;
+  --project-l: 0.6;
+  --project-c: 0.15;
+  --project-text-l: 0.47;
+  --project-text-c: 0.13;
+}
+
+/* 3. COMPOSANTS ----------------------------------------------------------- */
+:root {
+  --button-height: var(--space-7); /* 32 px */
+  --button-height-sm: calc(var(--space-6) + var(--space-1)); /* 28 px */
+  --button-padding-x: var(--space-3); /* 12 px */
+  --button-radius: var(--radius-md); /* 4 px */
+  --field-height: var(--button-height); /* 32 px */
+  --card-padding: var(--space-5); /* 20 px */
+  --card-gap: var(--space-3); /* 12 px */
+  --card-radius: var(--radius-md); /* 4 px */
+  --card-border-width: var(--border-width-1); /* 1 px */
+  --modal-radius: var(--radius-lg); /* 6 px */
+  --cell-size: var(--space-3); /* 12 px */
+  --cell-gap: calc(var(--space-1) - 1px); /* 3 px */
+  --cell-radius: var(--radius-sm); /* 2 px */
+  --dot-size: calc(var(--space-2) + var(--space-1) / 2); /* 10 px */
+  --field-height-sm: var(--button-height-sm); /* 28 px */
+  --chip-height: var(--space-6); /* 24 px */
+  --badge-height: var(--space-5); /* 20 px */
+  --check-size: var(--space-4); /* 16 px */
+  --switch-width: calc(var(--space-7) + var(--space-1)); /* 36 px */
+  --switch-height: var(--space-5); /* 20 px */
+  --loader-cell: var(--space-1); /* 4 px */
+  --menu-width: calc(var(--space-10) * 3 + var(--space-7)); /* 224 px */
+  --tooltip-width: calc(var(--space-10) * 5); /* 320 px */
+  --toast-width: calc(var(--space-10) * 5 + var(--space-7)); /* 352 px */
+  --modal-width: calc(var(--space-10) * 8); /* 512 px */
+  --appbar-height: calc(var(--space-10) - var(--space-2)); /* 56 px */
+  --band-height: var(--space-6); /* 24 px */
+  --logo-mark: var(--space-6); /* 24 px */
+  --logo-mark-lg: var(--space-9); /* 48 px */
+  --logo-word: calc(var(--space-4) + var(--border-width-2)); /* 18 px */
+  --logo-word-lg: calc(var(--space-7) + var(--space-1)); /* 36 px */
+  --cell-size-year: var(--space-4); /* 16 px */
+  --cell-size-hours: var(--space-6); /* 24 px */
+  --project-hue: var(--hue-project-7); /* teinte par défaut, remplacée par projet */
+}
+
+/* Couleurs dérivées de la teinte du projet.
+   Un élément qui porte un projet a l'attribut data-project et définit
+   --project-hue, par exemple : <div data-project style="--project-hue: var(--hue-project-3)">.
+   Un jour à plusieurs projets utilise --project-hue: var(--hue-multi).
+   Ces jetons sont recalculés à chaque thème et à chaque projet. */
+:root,
+[data-theme],
+[data-project] {
+  --focus-ring: 0 0 0 var(--border-width-2) var(--color-bg), 0 0 0 calc(var(--border-width-2) * 2) var(--color-focus); /* 2 + 2 px */
+  --project-color: oklch(var(--project-l) var(--project-c) var(--project-hue));
+  --project-text: oklch(var(--project-text-l) var(--project-text-c) var(--project-hue));
+  --project-soft: color-mix(in oklch, var(--project-color) 16%, var(--color-surface));
+  --cell-level-1: oklch(var(--cell-l-1) var(--cell-c-1) var(--project-hue));
+  --cell-level-2: oklch(var(--cell-l-2) var(--cell-c-2) var(--project-hue));
+  --cell-level-3: oklch(var(--cell-l-3) var(--cell-c-3) var(--project-hue));
+  --cell-level-4: oklch(var(--cell-l-4) var(--cell-c-4) var(--project-hue));
+}
+
+/* Transition de thème en cases -------------------------------------------- */
+:root {
+  --duration-wipe: 520ms; /* Trajet de la vague, d'un angle à l'autre */
+  --duration-wipe-cell: 180ms; /* Apparition d'une case */
+  --wipe-cell: var(--space-9); /* 48 px */
+  --z-wipe: 500;
+}

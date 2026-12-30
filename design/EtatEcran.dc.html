@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>État d’écran</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="ui screen screen--full">
+<dc-import name="AppHeader" current="{{ zero }}" hint-size="1280px,56px"></dc-import>
+<main class="screen__main">
+<sc-if value="{{ isFiche }}" hint-placeholder-val="{{ false }}"><dc-import name="Breadcrumb" project="atelier-api" hue="6" href="Tableau-de-bord.dc.html" hint-size="360px,20px"></dc-import></sc-if>
+<sc-if value="{{ loadDash }}" hint-placeholder-val="{{ false }}"><section class="panel"><dc-import name="Skeleton" kind="graph" hint-size="1060px,150px"></dc-import></section><section class="panel"><dc-import name="Skeleton" kind="lines" hint-size="1060px,90px"></dc-import></section><div class="cards"><dc-import name="Skeleton" kind="card" hint-size="370px,220px"></dc-import><dc-import name="Skeleton" kind="card" hint-size="370px,220px"></dc-import><dc-import name="Skeleton" kind="card" hint-size="370px,220px"></dc-import><dc-import name="Skeleton" kind="card" hint-size="370px,220px"></dc-import><dc-import name="Skeleton" kind="card" hint-size="370px,220px"></dc-import><dc-import name="Skeleton" kind="card" hint-size="370px,220px"></dc-import></div></sc-if>
+<sc-if value="{{ loadFiche }}" hint-placeholder-val="{{ false }}"><section class="panel"><dc-import name="Skeleton" kind="lines" hint-size="1060px,90px"></dc-import></section><div class="cards"><section class="panel"><dc-import name="Skeleton" kind="lines" hint-size="300px,80px"></dc-import></section><section class="panel"><dc-import name="Skeleton" kind="lines" hint-size="300px,80px"></dc-import></section><section class="panel"><dc-import name="Skeleton" kind="lines" hint-size="300px,80px"></dc-import></section></div><section class="panel"><dc-import name="Skeleton" kind="graph" hint-size="1060px,150px"></dc-import></section><section class="panel"><dc-import name="Skeleton" kind="row" hint-size="1060px,56px"></dc-import><dc-import name="Skeleton" kind="row" hint-size="1060px,56px"></dc-import><dc-import name="Skeleton" kind="row" hint-size="1060px,56px"></dc-import><dc-import name="Skeleton" kind="row" hint-size="1060px,56px"></dc-import></section></sc-if>
+<sc-if value="{{ emptyDash }}" hint-placeholder-val="{{ true }}"><dc-import name="EmptyState" title="Aucun projet suivi pour l’instant" text="Installe les hooks et importe ton historique : Barthélemy retrouvera tes projets et tes prompts." action="Lancer le premier lancement" action-icon="chevron-right" href="Premier-lancement.dc.html" hint-size="1060px,260px"></dc-import></sc-if>
+<sc-if value="{{ emptyFiche }}" hint-placeholder-val="{{ false }}"><dc-import name="EmptyState" title="Aucun prompt pour ce projet" text="Le projet est suivi, mais aucune session n’a encore été enregistrée. Lance Claude Code dans son dossier." action="Retour au tableau de bord" action-icon="chevron-right" href="Tableau-de-bord.dc.html" hint-size="1060px,260px"></dc-import></sc-if>
+<sc-if value="{{ server }}" hint-placeholder-val="{{ false }}"><dc-import name="EmptyState" variant="error" title="Serveur injoignable" text="Barthélemy ne répond pas sur localhost. Vérifie qu’il est lancé, puis réessaie. Tes données restent sur ta machine." action="Réessayer" action-icon="refresh" on-action="{{ retry }}" hint-size="1060px,260px"></dc-import></sc-if>
+</main>
+<div class="toast-host" aria-live="polite"><sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}"><dc-import name="Toast" variant="warning" title="Toujours injoignable" text="Aucune réponse sur localhost." on-close="{{ toastClose }}" hint-size="352px,64px"></dc-import></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"screen": {"editor": "enum", "options": ["dashboard", "fiche"], "default": "dashboard"}, "kind": {"editor": "enum", "options": ["vide", "chargement", "serveur"], "default": "vide"}, "$preview": {"width": 1280, "height": 900}}'>
+class Component extends DCLogic {
+state = { busy: false, toast: false };
+componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.t2); }
+retry = () => { clearTimeout(this.t1); clearTimeout(this.t2); this.setState({ busy: true, toast: false });
+  this.t1 = setTimeout(() => { this.setState({ busy: false, toast: true }); this.t2 = setTimeout(() => this.setState({ toast: false }), 4000); }, 1500); };
+renderVals() {
+const fiche = (this.props.screen ?? 'dashboard') === 'fiche', k = this.state.busy ? 'chargement' : (this.props.kind ?? 'vide');
+return { zero: 0, isFiche: fiche, loadDash: !fiche && k === 'chargement', loadFiche: fiche && k === 'chargement', emptyDash: !fiche && k === 'vide', emptyFiche: fiche && k === 'vide', server: k === 'serveur',
+  retry: this.retry, toastOn: this.state.toast, toastClose: () => this.setState({ toast: false }) };
+}
+}
+</script>
+</body>
+</html>

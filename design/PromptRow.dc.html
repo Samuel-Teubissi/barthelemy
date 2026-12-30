@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ligne d’historique de prompt</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{ cls }}">
+<span class="prow__time">{{ time }}</span><span class="prow__dur">{{ duration }}</span>
+<div class="prow__main"><sc-if value="{{ isSlash }}" hint-placeholder-val="{{ false }}"><span class="prow__cmd">{{ command }}</span></sc-if><button type="button" class="{{ textCls }}" aria-expanded="{{ expanded }}" title="{{ toggle }}" onClick="{{ flip }}"><span class="prow__text">{{ text }}</span></button><sc-if value="{{ canOpen }}" hint-placeholder-val="{{ false }}"><div class="prow__more"><dc-import name="Button" variant="secondary" size="sm" label="Voir le prompt complet" on-press="{{ full }}" hint-size="180px,28px"></dc-import></div></sc-if></div>
+<div class="prow__actions"><dc-import name="Button" variant="ghost" size="sm" icon-only="{{ true }}" icon="copy" label="Copier le prompt" on-press="{{ copy }}" hint-size="28px,28px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"time": {"editor": "text", "default": "14:32"}, "duration": {"editor": "text", "default": "4 min"}, "kind": {"editor": "enum", "options": ["normal", "slash"], "default": "normal"}, "command": {"editor": "text", "default": "/brain-update"}, "text": {"editor": "text", "default": "Ajoute un filtre par date à l’historique des prompts, avec une plage personnalisée et les raccourcis « 7 jours », « 30 jours » et « Cette année ». Garde la recherche active pendant le filtrage."}, "state": {"editor": "enum", "options": ["default", "hover", "focus", "expanded"], "default": "default"}, "$preview": {"width": 720, "height": 96}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"time": "14:32", "duration": "4 min", "kind": "normal", "command": "/brain-update", "text": "Ajoute un filtre par date à l’historique des prompts, avec une plage personnalisée et les raccourcis « 7 jours », « 30 jours » et « Cette année ». Garde la recherche active pendant le filtrage.", "state": "default"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const s = prop('state') ?? 'default', ex = s === 'expanded';
+return { cls: 'prow' + (s === 'hover' ? ' is-hover' : '') + (ex ? ' is-expanded' : ''), time: prop('time') ?? '', duration: prop('duration') ?? '',
+  isSlash: (prop('kind') ?? 'normal') === 'slash', command: prop('command') ?? '', text: prop('text') ?? '',
+  copy: () => { if (this.props.onCopy) this.props.onCopy(); }, flip: () => { if (this.props.onToggle) this.props.onToggle(); },
+  canOpen: ex && !!this.props.onFull, full: () => { if (this.props.onFull) this.props.onFull(); }, expanded: ex, toggle: ex ? 'Replier le prompt' : 'Déplier le prompt', textCls: 'prow__toggle' + (s === 'focus' ? ' is-focus' : '') };
+}
+}
+</script>
+</body>
+</html>

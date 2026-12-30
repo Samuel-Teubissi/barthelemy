@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bouton</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<sc-if value="{{ isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ href }}" class="{{ cls }}"><sc-if value="{{ showIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" hint-size="16px,16px"></dc-import></sc-if><span>{{ label }}</span></a></sc-if>
+<sc-if value="{{ isButton }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ press }}" class="{{ cls }}" disabled="{{ disabled }}" aria-label="{{ label }}" aria-busy="{{ loading }}">
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><span class="loader" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></sc-if>
+<sc-if value="{{ showIcon }}" hint-placeholder-val="{{ false }}"><dc-import name="Icon" icon="{{ icon }}" hint-size="16px,16px"></dc-import></sc-if>
+<sc-if value="{{ showLabel }}" hint-placeholder-val="{{ true }}"><span>{{ label }}</span></sc-if>
+</button></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant": {"editor": "enum", "options": ["primary", "secondary", "ghost", "danger"], "default": "primary"}, "size": {"editor": "enum", "options": ["md", "sm"], "default": "md"}, "state": {"editor": "enum", "options": ["default", "hover", "focus", "active", "disabled", "loading"], "default": "default"}, "label": {"editor": "text", "default": "Bouton"}, "icon": {"editor": "enum", "options": ["", "search", "chevron-down", "chevron-up", "chevron-right", "chevron-left", "check", "x", "alert", "clock", "refresh", "copy", "download", "folder", "settings", "calendar", "terminal", "info", "plus", "filter", "slash", "grid", "book", "shield", "more", "external", "home", "sort-asc", "sort-desc"], "default": ""}, "iconOnly": {"editor": "boolean", "default": false}, "$preview": {"width": 240, "height": 40}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"variant": "primary", "size": "md", "state": "default", "label": "Bouton", "icon": "", "iconOnly": false};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const st = (s) => (['hover', 'focus', 'active', 'selected'].includes(s) ? ' is-' + s : '');
+const v = prop('variant') ?? 'primary', s = prop('state') ?? 'default', sz = prop('size') ?? 'md';
+const ic = prop('icon') ?? '', only = prop('iconOnly') ?? false, loading = s === 'loading';
+return {
+  cls: 'btn btn--' + v + (sz === 'sm' ? ' btn--sm' : '') + (only ? ' btn--icon' : '') + st(s) + (loading ? ' is-loading' : ''),
+  disabled: s === 'disabled', loading: loading, showIcon: !!ic && !loading, icon: ic || 'plus',
+  showLabel: !only, label: prop('label') ?? 'Bouton',
+  isLink: !!this.props.href, isButton: !this.props.href, href: this.props.href ?? '',
+  press: () => { if (this.props.onPress) this.props.onPress(); }
+};
+}
+}
+</script>
+</body>
+</html>

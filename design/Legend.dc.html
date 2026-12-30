@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Légende du graphe</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="legend">
+<span class="legend__scale" data-project style="--project-hue: {{ hv }}"><span>Moins</span><span class="cell"></span><span class="cell cell--1"></span><span class="cell cell--2"></span><span class="cell cell--3"></span><span class="cell cell--4"></span><span>Plus</span></span>
+<span class="legend__projects"><sc-for list="{{ projects }}" as="p" hint-placeholder-count="4"><span class="legend__item" data-project style="--project-hue: {{ p.hv }}"><span class="dot"></span>{{ p.name }}</span></sc-for>
+<span class="legend__item"><span class="dot dot--multi"></span>Plusieurs projets</span></span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scaleHue": {"editor": "enum", "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "default": "7"}, "projects": {"editor": "text", "default": "atelier-api:6,carnet-mobile:3,site-vitrine:9,pipeline-video:1"}, "$preview": {"width": 700, "height": 40}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"scaleHue": "7", "projects": "atelier-api:6,carnet-mobile:3,site-vitrine:9,pipeline-video:1"};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const hueVar = (h) => (String(h) === 'multi' ? 'var(--hue-multi)' : 'var(--hue-project-' + h + ')');
+return { hv: hueVar(prop('scaleHue') ?? '7'), projects: (prop('projects') ?? '').split(',').filter(Boolean).map((s) => { const [n, h] = s.split(':'); return { name: n, hv: hueVar(h) }; }) };
+}
+}
+</script>
+</body>
+</html>

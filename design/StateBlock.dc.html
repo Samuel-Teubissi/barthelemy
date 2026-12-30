@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bloc État d’avancement</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./components.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section class="{{ cls }}" aria-busy="{{ running }}">
+<div class="panel__head"><h3 class="panel__title"><dc-import name="Icon" icon="grid" hint-size="16px,16px"></dc-import>État d’avancement<sc-if value="{{ hasBadge }}" hint-placeholder-val="{{ true }}"><dc-import name="StatusBadge" kind="{{ badge }}" commits="{{ commits }}" hint-size="150px,20px"></dc-import></sc-if></h3>
+<dc-import name="Button" variant="primary" icon="refresh" label="Générer le nouvel état" state="{{ btnState }}" on-press="{{ generate }}" hint-size="210px,32px"></dc-import></div>
+<sc-if value="{{ hasSummary }}" hint-placeholder-val="{{ true }}"><ul class="panel__list"><sc-for list="{{ points }}" as="t" hint-placeholder-count="3"><li>{{ t }}</li></sc-for></ul>
+<div class="panel__foot"><span class="mono">{{ generated }}</span></div></sc-if>
+<sc-if value="{{ running }}" hint-placeholder-val="{{ false }}"><dc-import name="GenIndicator" state="running" time="12 s" hint-size="220px,20px"></dc-import><dc-import name="Skeleton" kind="lines" hint-size="100%,96px"></dc-import></sc-if>
+<sc-if value="{{ noCli }}" hint-placeholder-val="{{ false }}"><div class="panel__notice"><dc-import name="Icon" icon="terminal" hint-size="16px,16px"></dc-import><span>Le CLI de Claude n’est pas connecté : Barthélemy en a besoin pour résumer l’avancement. Indique son chemin dans les réglages, puis relance la génération.</span></div>
+<div class="panel__foot"><span>Dernier état : jamais généré</span><dc-import name="Button" variant="secondary" size="sm" icon="settings" label="Connecter le CLI" hint-size="150px,28px"></dc-import></div></sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state": {"editor": "enum", "options": ["ok", "stale", "running", "nocli"], "default": "ok"}, "commits": {"editor": "int", "default": 5, "min": 1, "max": 999}, "$preview": {"width": 620, "height": 300}}'>
+class Component extends DCLogic {
+renderVals() {
+const DEF = {"state": "ok", "commits": 5};
+const prop = (k) => (this.props[k] === undefined || this.props[k] === null ? DEF[k] : this.props[k]);
+const s = prop('state') ?? 'ok';
+return { generate: () => { if (this.props.onGenerate) this.props.onGenerate(); }, points: String(this.props.points ?? 'Devis et factures : terminés, testés de bout en bout.|Relances automatiques : planificateur en place, modèles d’e-mail à écrire.|Prochaine étape : export comptable au format FEC.').split('|'), generated: this.props.generated ?? 'Généré le 15 déc. à 18:02 · 42 commits analysés',
+  cls: 'panel' + (s === 'nocli' ? ' is-error' : ''), running: s === 'running', noCli: s === 'nocli', hasSummary: s === 'ok' || s === 'stale',
+  hasBadge: s === 'ok' || s === 'stale', badge: s === 'stale' ? 'stale' : 'ok', commits: Number(prop('commits') ?? 5),
+  btnState: s === 'running' ? 'loading' : (s === 'nocli' ? 'disabled' : 'default') };
+}
+}
+</script>
+</body>
+</html>
