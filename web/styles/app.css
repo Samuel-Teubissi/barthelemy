@@ -75,6 +75,28 @@ button.band__hour:focus-visible { box-shadow: var(--focus-ring); }
 .badge, .agent { border-radius: var(--space-2); }
 .btn:disabled { opacity: var(--opacity-disabled); pointer-events: none; }
 
+/* Chargement du détail du jour, avant l'ouverture du panneau. */
+[data-part="day"] { position: relative; }
+.day-loading { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in oklch, var(--color-surface) 85%, transparent); border-radius: var(--card-radius); }
+
+/* Réglages : choix segmenté aux couleurs inversées, listes avec un contour léger. */
+.setting .seg { background: var(--color-field-selected); }
+.setting .seg__item:hover, .setting .seg__item.is-hover, .setting .seg__item.is-selected { background: var(--color-field-bg); }
+.setting .select { --color-field-border: var(--color-border-strong); --color-field-border-active: var(--color-border-strong); }
+
+/* Panneaux latéraux : noms sans soulignement, ligne survolée comme dans l'historique des prompts. */
+.drawer .dayproj__name, .drawer .ranking__name { text-decoration: none; }
+.drawer .dayproj__item, .drawer .dayprompt, .drawer .ranking__item, .drawer .ranking__item:first-child { padding: var(--space-3) var(--space-2); }
+.drawer .dayproj__item:hover, .drawer .dayprompt:hover, .drawer .ranking__item:hover { background: var(--color-surface-hover); }
+.drawer .ranking__item:hover .ranking__bar { background: var(--color-border-strong); }
+
+/* Historique des prompts : recherche, période et export avec un contour. */
+.prompts__tools .field { --color-field-border: var(--color-border-strong); --color-field-border-active: var(--color-border-strong); }
+.prompts__tools .btn--secondary { border-color: var(--color-border-strong); }
+
+/* Cartes de projet : un contour au survol et au clavier. */
+a.pcard:hover, a.pcard:focus-visible { border-color: var(--color-border-strong); }
+
 /* Récapitulatif de l'année, sous la grille. */
 .recap .tiles { gap: var(--space-3); }
 .recap .stat { padding: var(--space-4); background: var(--color-bg); }

@@ -9,6 +9,7 @@ import { button } from '../components/button.js';
 import { dayBand } from '../components/day-band.js';
 import { emptyState } from '../components/empty-state.js';
 import { legend } from '../components/legend.js';
+import { loader } from '../components/loader.js';
 import { pageFoot, paged } from '../components/pagination.js';
 import { projectCard } from '../components/project-card.js';
 import { segmented } from '../components/segmented.js';
@@ -20,6 +21,7 @@ import { yearGraph } from '../components/year-graph.js';
 import { SCALE_HUE, alerts, dayTitle, dayTotal, failure, graphCells, hourCells, listen, monthLabels, openDay, projectHref, reimport, retry, summary, todayOf, yearRange } from './shared.js';
 
 const LEGEND_PROJECTS = 8;
+const DAY_LOADING_MS = 900;
 const SORTS = [
   { label: 'Dernière activité', by: (a, b) => (a.last_at ?? '').localeCompare(b.last_at ?? '') },
   { label: 'Prompts', by: (a, b) => a.prompts - b.prompts },
@@ -166,23 +168,27 @@ ${dayBand({ hours: hourCells(daily, data.projects, 'open-day'), label: t('{day},
       last: ago(p.last_at), status: p.state ?? { kind: 'none' }, href: projectHref(p.id) }));
   }
 
-  /** Les tuiles de l'essentiel remontent l'une après l'autre quand une case est choisie. */
-  function animateRecap() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    main.querySelectorAll('.recap .stat, .recap .marks > div').forEach((item, i) => item.animate(
-      [{ opacity: 0, transform: 'translateY(12px) scale(0.96)' }, { opacity: 1, transform: 'none' }],
-      { duration: 360, delay: i * 50, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'backwards' }));
+  /** Le logo s'anime sur la section du jour, comme au test de connexion, puis le panneau s'ouvre. */
+  function showDay() {
+    const section = main.querySelector('[data-part="day"]');
+    if (section.querySelector('.day-loading')) return;
+    section.insertAdjacentHTML('beforeend', String(html`<div class="day-loading">${loader({ size: 'lg' })}</div>`));
+    setTimeout(() => {
+      section.querySelector('.day-loading')?.remove();
+      // Rien si l'on a quitté l'écran entre-temps.
+      if (alive && section.isConnected) openDay({ daily, projects: data.projects, settings: data.settings });
+    }, DAY_LOADING_MS);
   }
 
   const events = {
-    'b-day': ({ value }) => { state.day = toKey(data.days[value]); animateRecap(); refresh(); },
+    'b-day': ({ value }) => { state.day = toKey(data.days[value]); refresh(); },
     'b-select': ({ value }) => { state.year = value; state.day = null; refresh(); },
     'b-segment': ({ value }) => { state.sort = value; state.page = 1; state.rising = Boolean(SORTS[value].rising); draw(); },
     click: (_, event) => {
       const target = event.target.closest('[data-action]');
       const action = target?.dataset.action;
       if (action === 'page') showPage(Number(target.value));
-      if (action === 'open-day') openDay({ daily, projects: data.projects, settings: data.settings });
+      if (action === 'open-day') showDay();
       if (action === 'open-times') openTimes();
       if (action === 'toggle-direction') { state.rising = !state.rising; state.page = 1; draw(); }
       if (action === 'reimport') reimport();
