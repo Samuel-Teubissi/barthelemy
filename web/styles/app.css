@@ -52,11 +52,33 @@ button.band__hour:focus-visible { box-shadow: var(--focus-ring); }
 .prow--link .prow__toggle:focus-visible::after, .prow--link .prow__toggle.is-focus::after { box-shadow: var(--focus-ring); }
 .prow--link .prow__actions { position: relative; }
 
+/* Sans bordures (les couleurs de contour sont transparentes dans tokens.css) : le fond distingue les éléments. */
+.btn--secondary, .agent, .badge { background: var(--color-surface-hover); }
+.badge--estimate { border-color: transparent; }
+
+/* Champs blancs en thème clair, sombres en thème sombre ; l'anneau de focus remplace le contour. */
+.field { background: var(--color-field-bg); color: var(--color-field-text); box-shadow: var(--shadow-sm); }
+.field .icon, .field input::placeholder, .field__kbd { color: var(--color-field-muted); }
+.field__kbd { border-color: transparent; }
+.field:focus-within, .field.is-focus { box-shadow: var(--focus-ring); }
+
+/* Choix segmentés : mêmes fonds que les champs ; boutons arrondis à 4 px. */
+.seg { background: var(--color-field-bg); border: 0; box-shadow: var(--shadow-sm); }
+.screen__tools:has(.seg) { gap: var(--space-1); }
+.screen__tools:has(.seg) .panel__source { margin-right: var(--space-2); }
+.seg__item { color: var(--color-field-muted); border-radius: var(--button-radius); }
+.seg__item:hover, .seg__item.is-hover, .seg__item.is-selected { background: var(--color-field-selected); color: var(--color-field-text); }
+.nav__link { border-radius: var(--button-radius); }
+.nav { background: var(--color-field-bg); border: 0; box-shadow: var(--shadow-sm); }
+.nav__link { color: var(--color-field-muted); }
+.nav__link:hover, .nav__link.is-hover, .nav__link.is-current { background: var(--color-field-selected); color: var(--color-field-text); }
+.badge, .agent { border-radius: var(--space-2); }
+.btn:disabled { opacity: var(--opacity-disabled); pointer-events: none; }
+
 /* Récapitulatif de l'année, sous la grille. */
 .recap .tiles { gap: var(--space-3); }
-.recap .stat { padding: var(--space-4); background: var(--color-bg); border-color: var(--color-tile-border); }
+.recap .stat { padding: var(--space-4); background: var(--color-bg); }
 .recap .stat__value { font-size: var(--text-2xl); }
-.recap .stat[data-project] { border-color: var(--project-color); }
 .recap .stat[data-project] .stat__value { overflow: hidden; color: var(--project-text); text-overflow: ellipsis; white-space: nowrap; }
 .marks { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-10) * 2), 1fr)); gap: var(--space-3); margin: 0; }
 .marks dt { color: var(--color-text-muted); font-size: var(--text-xs); }

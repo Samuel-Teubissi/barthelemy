@@ -160,9 +160,12 @@
   --color-surface-raised: var(--gray-850); /* Menus, info-bulles, modales */
   --color-surface-hover: var(--gray-800); /* Survol d'une ligne ou d'un bouton discret */
   --color-border: var(--gray-800); /* Séparateurs */
-  --color-card-border: var(--color-border); /* Contour des cartes et blocs */
-  --color-card-border-hover: var(--color-border-strong);
-  --color-tile-border: var(--gray-600); /* Tuiles du récapitulatif */
+  --color-card-border: transparent; /* Contour des cartes et blocs */
+  --color-card-border-hover: transparent;
+  --color-field-bg: var(--gray-850); /* Champs, choix segmentés, navigation */
+  --color-field-text: var(--gray-50);
+  --color-field-muted: var(--gray-300);
+  --color-field-selected: var(--gray-700);
   --color-border-strong: var(--gray-700); /* Contour de champ, case vide */
   --color-text: var(--gray-50); /* Texte principal */
   --color-text-muted: var(--gray-300); /* Texte secondaire, libellés */
@@ -177,12 +180,12 @@
   --color-danger: var(--red-400); /* Erreurs, bouton de suppression */
   --color-multi: var(--green-400); /* Jour à plusieurs projets (réservé) */
   --color-badge-text: var(--gray-300); /* Badge d'agent */
-  --color-field-border: var(--gray-400); /* Recherche, listes, saisie */
-  --color-field-border-active: var(--gray-300);
-  --color-badge-border: var(--gray-700);
+  --color-field-border: transparent; /* Recherche, listes, saisie */
+  --color-field-border-active: transparent;
+  --color-badge-border: transparent;
   --color-button-text: var(--gray-50); /* Bouton secondaire */
-  --color-button-border: var(--gray-700);
-  --color-seg-ring: var(--gray-400); /* Choix actif d'un contrôle segmenté */
+  --color-button-border: transparent;
+  --color-seg-ring: transparent; /* Choix actif d'un contrôle segmenté */
   --color-cell-empty: var(--gray-850); /* Case de graphe sans activité */
   --logo-ink: var(--gray-50); /* Cases et pattes du logo, nom */
   --logo-core: var(--violet-600); /* Case centrale du logo */
@@ -216,9 +219,12 @@
   --color-surface-raised: var(--gray-0); /* Menus, info-bulles, modales */
   --color-surface-hover: var(--gray-100); /* Survol d'une ligne ou d'un bouton discret */
   --color-border: var(--gray-200); /* Séparateurs */
-  --color-card-border: var(--color-border); /* Contour des cartes et blocs */
-  --color-card-border-hover: var(--color-border-strong);
-  --color-tile-border: var(--gray-300); /* Tuiles du récapitulatif */
+  --color-card-border: transparent; /* Contour des cartes et blocs */
+  --color-card-border-hover: transparent;
+  --color-field-bg: var(--gray-0); /* Fond des champs */
+  --color-field-text: var(--gray-950);
+  --color-field-muted: var(--gray-600);
+  --color-field-selected: var(--gray-150);
   --color-border-strong: var(--gray-200); /* Contour de champ, case vide */
   --color-text: var(--gray-950); /* Texte principal */
   --color-text-muted: var(--gray-600); /* Texte secondaire, libellés */
@@ -233,12 +239,12 @@
   --color-danger: var(--red-700); /* Erreurs, bouton de suppression */
   --color-multi: var(--green-700); /* Jour à plusieurs projets (réservé) */
   --color-badge-text: var(--gray-550); /* Badge d'agent */
-  --color-field-border: var(--gray-200); /* Recherche, listes, saisie */
-  --color-field-border-active: var(--gray-400);
-  --color-badge-border: var(--gray-200);
+  --color-field-border: transparent; /* Recherche, listes, saisie */
+  --color-field-border-active: transparent;
+  --color-badge-border: transparent;
   --color-button-text: var(--gray-600); /* Bouton secondaire */
-  --color-button-border: var(--gray-150);
-  --color-seg-ring: var(--gray-200); /* Choix actif d'un contrôle segmenté */
+  --color-button-border: transparent;
+  --color-seg-ring: transparent; /* Choix actif d'un contrôle segmenté */
   --color-cell-empty: var(--gray-100); /* Case de graphe sans activité */
   --logo-ink: var(--gray-950); /* Cases et pattes du logo, nom */
   --logo-core: var(--violet-400); /* Case centrale du logo */
@@ -273,7 +279,7 @@
   --field-height: var(--button-height); /* 32 px */
   --card-padding: var(--space-5); /* 20 px */
   --card-gap: var(--space-3); /* 12 px */
-  --card-radius: var(--radius-md); /* 4 px */
+  --card-radius: var(--space-4); /* 16 px */
   --card-border-width: var(--border-width-1); /* 1 px */
   --modal-radius: var(--radius-lg); /* 6 px */
   --cell-size: var(--space-3); /* 12 px */

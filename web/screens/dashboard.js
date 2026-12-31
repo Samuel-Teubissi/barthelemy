@@ -70,7 +70,7 @@ export function dashboard({ main, shareProjects }) {
       return patch(main, emptyState({ title: t('Aucun projet suivi pour l’instant'), text: t('Installe les hooks et importe ton historique : Barthélemy retrouvera tes projets et tes prompts.'),
         primary: { label: t('Lancer le premier lancement'), href: '#/demarrage' } }));
     }
-    patch(main, html`<div class="part" data-part="alerts"></div><section class="panel" aria-labelledby="titre-graphe" data-part="graph"></section><section class="panel recap" aria-labelledby="titre-recap" data-part="recap"></section><section class="panel" aria-labelledby="titre-jour" data-part="day"></section>
+    patch(main, html`<div class="part" data-part="alerts"></div><section class="panel recap" aria-labelledby="titre-recap" data-part="recap"></section><section class="panel" aria-labelledby="titre-graphe" data-part="graph"></section><section class="panel" aria-labelledby="titre-jour" data-part="day"></section>
 <div class="panel__head" data-part="tools"></div><div class="cards" data-part="cards"></div><div class="part" data-part="pages"></div>`);
     const part = (name, content) => patch(main.querySelector(`[data-part="${name}"]`), content);
     part('alerts', alerts(data.problems));
@@ -105,7 +105,7 @@ export function dashboard({ main, shareProjects }) {
     const weight = new Map();
     for (const c of cells.values()) for (const p of c.projects) weight.set(p.id, (weight.get(p.id) ?? 0) + p.prompts);
     const active = [...weight].sort((a, b) => b[1] - a[1]).map(([id]) => projects.get(id)).filter(Boolean);
-    return html`<div class="panel__head"><h1 class="screen__title" id="titre-graphe">${t('{prompts} en {year}', { prompts: prompts(ofYear.reduce((n, c) => n + c.prompts, 0)), year })}</h1>${select({ name: 'year', size: 'sm', label: t('Année du graphe'), value: year, options: years.map((y) => [y, String(y)]) })}</div>
+    return html`<div class="panel__head"><h2 class="screen__title" id="titre-graphe">${t('{prompts} en {year}', { prompts: prompts(ofYear.reduce((n, c) => n + c.prompts, 0)), year })}</h2>${select({ name: 'year', size: 'sm', label: t('Année du graphe'), value: year, options: years.map((y) => [y, String(y)]) })}</div>
 <div class="graph-body">${yearGraph({ name: 'graph', cells: shown, months: monthLabels(days), selected: days.findIndex((d) => toKey(d) === state.day), today: days.findIndex((d) => toKey(d) === toKey(today)) })}</div>
 <div class="panel__foot">${legend({ scaleHue: SCALE_HUE, projects: active.slice(0, LEGEND_PROJECTS).map(({ name, hue }) => ({ name, hue })), more: Math.max(0, active.length - LEGEND_PROJECTS) })}</div>`;
   }
@@ -115,7 +115,7 @@ export function dashboard({ main, shareProjects }) {
     const current = year === today.getFullYear();
     const days = [...cells.values()];
     const r = recap({ cells: days, projects: list, year });
-    const head = (tool) => html`<div class="panel__head"><h2 class="panel__title" id="titre-recap">${t('L’essentiel de {year}', { year })}</h2>${tool}</div>`;
+    const head = (tool) => html`<div class="panel__head"><h1 class="panel__title" id="titre-recap">${t('L’essentiel de {year}', { year })}</h1>${tool}</div>`;
     if (!r.activeDays) {
       const meta = t('Aucune activité en {year}', { year });
       return html`${head()}<div class="tiles">${['Prompts', 'Temps passé', 'Jours actifs', 'Projet principal'].map((label) => statTile({ label: t(label), meta, state: 'empty' }))}</div>`;
@@ -151,7 +151,7 @@ ${statTile({ label: t('Projet principal'), value: leader.name, hue: leader.hue, 
   }
 
   function dayPart() {
-    return html`<div class="panel__head"><h2 class="panel__title" id="titre-jour">${dayTitle(daily)}</h2><div class="screen__tools"><span class="panel__source">${dayTotal(daily)}</span>${button({ variant: 'secondary', size: 'sm', label: t('Détail du jour'), action: 'open-day' })}</div></div>
+    return html`<div class="panel__head"><h2 class="panel__title" id="titre-jour">${dayTitle(daily)}</h2><div class="screen__tools"><span class="panel__source">${dayTotal(daily)}</span>${button({ variant: 'secondary', size: 'sm', label: t('Détail du jour'), action: 'open-day', state: daily.projects.length ? 'default' : 'disabled' })}</div></div>
 ${dayBand({ hours: hourCells(daily, data.projects, 'open-day'), label: t('{day}, heure par heure', { day: dayTitle(daily) }) })}`;
   }
 
@@ -166,8 +166,16 @@ ${dayBand({ hours: hourCells(daily, data.projects, 'open-day'), label: t('{day},
       last: ago(p.last_at), status: p.state ?? { kind: 'none' }, href: projectHref(p.id) }));
   }
 
+  /** Les tuiles de l'essentiel remontent l'une après l'autre quand une case est choisie. */
+  function animateRecap() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    main.querySelectorAll('.recap .stat, .recap .marks > div').forEach((item, i) => item.animate(
+      [{ opacity: 0, transform: 'translateY(12px) scale(0.96)' }, { opacity: 1, transform: 'none' }],
+      { duration: 360, delay: i * 50, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'backwards' }));
+  }
+
   const events = {
-    'b-day': ({ value }) => { state.day = toKey(data.days[value]); refresh(); },
+    'b-day': ({ value }) => { state.day = toKey(data.days[value]); animateRecap(); refresh(); },
     'b-select': ({ value }) => { state.year = value; state.day = null; refresh(); },
     'b-segment': ({ value }) => { state.sort = value; state.page = 1; state.rising = Boolean(SORTS[value].rising); draw(); },
     click: (_, event) => {
