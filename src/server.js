@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { hookStatus, installHooks, uninstallHooks } from '../hook/install.js';
+import { createAttribution } from './attribution.js';
 import { findCli, testCli } from './cli.js';
 import { HOST, loadConfig } from './config.js';
 import { brainStatus, projectContext } from './context.js';
@@ -55,6 +56,7 @@ export function createApp(config, db = openDb(config.dbFile)) {
   };
   const notify = (type, data = {}) => { for (const response of listeners) response.write(`event: ${type}\ndata: ${JSON.stringify(data)}\n\n`); };
 
+  const attribution = createAttribution(db, { log, onChange: () => notify('change') });
   const generations = createGenerations(db, config, log);
   const states = new Map(); // projet → { value, at, running }
 
@@ -96,6 +98,7 @@ export function createApp(config, db = openDb(config.dbFile)) {
       const result = await importHistory(db, config, (progress) => { importState.last = progress; notify('import', { running: true, ...progress }); });
       importState = { running: false, last: result, error: null };
       log(`import : ${result.prompts} prompts, ${result.done} fichiers, ${result.rejected} lignes rejetées, ${result.unreadable} fichiers illisibles`);
+      await attribution.run();
     } catch (error) {
       importState = { running: false, last: importState.last, error: error.message };
       log(`import : échec (${error.message})`);
@@ -252,8 +255,10 @@ export function createApp(config, db = openDb(config.dbFile)) {
     if (url.pathname === '/event' && request.method === 'POST') {
       // Le hook n'envoie pas d'Origin ; un navigateur en envoie toujours un.
       if (origin && !localOrigin) throw new HttpError(403, 'Origine refusée');
-      const changed = ingest(db, await readJson(request));
+      const event = await readJson(request);
+      const changed = ingest(db, event);
       if (changed) notify('change');
+      if (['Stop', 'SessionEnd'].includes(event.hook_event_name) && typeof event.session_id === 'string') attribution.run(event.session_id);
       return send(response, 202, { accepted: changed });
     }
     if (url.pathname === '/api/stream' && request.method === 'GET') return stream(response);
@@ -307,6 +312,7 @@ export function createApp(config, db = openDb(config.dbFile)) {
       if (grouped) log(`projets : ${grouped} dossiers scratch réunis`);
       sweep(db);
       syncTracker(db, config);
+      attribution.run();
       trackerTimer = setInterval(() => { if (syncTracker(db, config)) notify('change'); }, TRACKER_MS);
       stateTimer = setInterval(checkAll, STATE_MS);
       checkAll();
@@ -318,6 +324,7 @@ export function createApp(config, db = openDb(config.dbFile)) {
       clearInterval(timer);
       clearInterval(stateTimer);
       clearInterval(trackerTimer);
+      await attribution.stop();
       await generations.stop();
       await Promise.all([...states.values()].map((s) => s.running));
       for (const response of listeners) response.end();

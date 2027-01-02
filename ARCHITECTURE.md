@@ -58,6 +58,7 @@ Barthelemy/
 │  ├─ ingest.js            # traitement des événements de hooks
 │  ├─ importer.js          # import des *.jsonl existants
 │  ├─ projects.js          # identité projet, couleurs
+│  ├─ attribution.js       # projet de chaque demande dans un dossier commun
 │  ├─ statetracker.js      # instantanés, badge « obsolète » (git / dépôt fantôme / manifeste)
 │  ├─ summarizer.js        # appels claude -p
 │  ├─ stats.js             # agrégations pour le graphe
@@ -210,6 +211,14 @@ Un tour interrompu (Échap) ne déclenche pas `Stop`. Il est donc clos par le pr
 4. Nom par défaut = nom du dossier, modifiable depuis l'interface.
 
 Cela évite qu'un lancement depuis un sous-dossier crée un second « projet ».
+
+**Dossier commun à plusieurs projets** (`attribution.js`) : si la discussion est ouverte dans un dossier sans `.git` qui contient au moins deux dépôts git (ex. `Dev`), chaque demande est rattachée au sous-dossier dont l'agent a touché les fichiers.
+
+- Indices : chemins et commandes des appels d'outils du transcript ; une modification pèse plus qu'une lecture. Aucun appel à l'IA.
+- Une demande sans indice suit la précédente ; sans aucun indice dans la discussion, elle reste dans le dossier commun.
+- La session garde le dossier d'ouverture ; seul `prompts.project_id` change.
+- Ignorés : les dossiers commençant par `.` ou `_`, `node_modules` et le dossier du brain.
+- Le classement se fait au démarrage, après un import et à chaque `Stop`, en ne relisant que la fin du transcript.
 
 ### Couleurs
 

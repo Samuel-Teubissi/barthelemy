@@ -21,7 +21,7 @@ export function listTranscripts(claudeDir) {
 }
 
 /** Découpe un fichier en lignes (Buffer) avec leur position, sans jamais le charger en entier. */
-async function* lines(file, from) {
+export async function* lines(file, from) {
   const handle = await fs.promises.open(file, 'r');
   try {
     let position = from;

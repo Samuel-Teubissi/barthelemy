@@ -76,6 +76,22 @@ export function parseTranscriptLine(line) {
   return prompt(row, content, at, row.uuid);
 }
 
+const TOOL_USE = Buffer.from('"tool_use"');
+const WRITE_TOOLS = new Set(['Edit', 'MultiEdit', 'Write', 'NotebookEdit']);
+
+/** Ligne de transcript → chemins et commandes des outils appelés par l'agent, ou null. */
+export function parseToolUse(line) {
+  if (!line.includes(TOOL_USE)) return null;
+  let row;
+  try { row = JSON.parse(line.toString('utf8')); } catch { return null; }
+  const at = Date.parse(row.timestamp);
+  if (row.type !== 'assistant' || row.isSidechain || Number.isNaN(at) || !Array.isArray(row.message?.content)) return null;
+  const tools = row.message.content.filter((part) => part.type === 'tool_use');
+  if (!tools.length) return null;
+  const texts = tools.flatMap(({ input }) => [input?.file_path, input?.notebook_path, input?.path, input?.command]).filter((v) => typeof v === 'string');
+  return { at, texts, cwd: typeof row.cwd === 'string' ? row.cwd : null, sessionId: row.sessionId, writes: tools.some((t) => WRITE_TOOLS.has(t.name)) };
+}
+
 function prompt(row, content, at, uuid) {
   const parts = Array.isArray(content) ? content : [{ type: 'text', text: content }];
   const attachment = parts.some((part) => part.type !== 'text');

@@ -52,8 +52,10 @@ const HANDLERS = {
     // Même identifiant ou import passé avant le hook rejoué : déjà enregistré.
     if (twin && (twin.submitted_at === event.at || isKnown(db, session.id, event))) return false;
     for (const turn of openTurns(db, session.id)) closeTurn(db, turn, event.at, 'next_prompt');
+    // Dans un dossier à plusieurs projets, la demande suit la précédente jusqu'à la fin du tour.
+    const last = db.prepare('SELECT project_id FROM prompts WHERE session_id = ? ORDER BY submitted_at DESC LIMIT 1').get(session.id);
     const added = db.prepare(`INSERT OR IGNORE INTO prompts (session_id, project_id, submitted_at, kind, command, args, text, prompt_id)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).run(session.id, session.project_id, event.at, event.kind, event.command, event.args, event.text, event.promptId);
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).run(session.id, last?.project_id ?? session.project_id, event.at, event.kind, event.command, event.args, event.text, event.promptId);
     db.prepare('UPDATE sessions SET ended_at = NULL WHERE id = ?').run(session.id);
     return added.changes > 0;
   },
